@@ -37,8 +37,9 @@ class GoaScene: ForestScene {
     }
 
     /// The DJ's name on a neon board standing on the booth's roof, with the place's name small above it.
-    func boothSign(_ booth: SKNode, place: String) {
-        djSign(on: booth, at: CGPoint(x: 0, y: 404), width: 470, height: 128, style: .neon, subtitle: place, mount: .posts(40), z: -0.1)
+    /// The DJ's name on the booth's board, just above the thatched roof.
+    func boothSign(_ booth: SKNode) {
+        djSign(on: booth, at: CGPoint(x: 0, y: 350), width: 360, height: 84, style: .neon, z: 0.1)
     }
 
     func stack(_ key: String, at p: CGPoint, scale: CGFloat, z: CGFloat) {
@@ -55,9 +56,11 @@ class GoaScene: ForestScene {
 
     /// Someone at a fixed spot (DJ, seller, drummer); cheers on the drop.
     @discardableResult
-    func local(_ key: String, at p: CGPoint, scale: CGFloat, z: CGFloat, mode: Int = 0, hat: Int? = nil, flipped: Bool = false) -> Critter {
-        let c = put(key, at: p, z: z, scale: scale) { Critters.treeFolk(scale: scale, hat: hat ?? folkHat) }
-        c.depth = .none
+    /// `onGround`: stands among the crowd, so it's sorted by its feet with the crew (lower feet in front);
+    /// otherwise it keeps `z` (behind a booth, a stall or on a stage).
+    func local(_ key: String, at p: CGPoint, scale: CGFloat, z: CGFloat, mode: Int = 0, hat: Int? = nil, flipped: Bool = false, onGround: Bool = false) -> Critter {
+        let c = put(key, at: p, z: onGround ? 10 : z, scale: scale) { Critters.treeFolk(scale: scale, hat: hat ?? folkHat) }
+        c.depth = onGround ? .land : .none
         c.mode = mode
         if flipped { c.xScale = -abs(c.xScale) }
         if !locals.contains(where: { $0 === c }) { locals.append(c) }
@@ -72,7 +75,7 @@ class GoaScene: ForestScene {
 
     /// A fire dancer: swings two burning poi around in circles.
     func fireDancer(_ key: String, at p: CGPoint, scale: CGFloat, z: CGFloat) {
-        let c = local(key, at: p, scale: scale, z: z, mode: 1)
+        let c = local(key, at: p, scale: scale, z: z, mode: 1, onGround: true)
         let poi = c.childNode(withName: "poi") ?? {
             let n = SKNode()
             n.name = "poi"
@@ -132,8 +135,8 @@ final class FullMoonScene: GoaScene {
         stack("stack-l", at: CGPoint(x: 560, y: 150), scale: 0.62, z: -41)
         stack("stack-r", at: CGPoint(x: 1360, y: 150), scale: 0.62, z: -41)
         let booth = CGPoint(x: 960, y: 170)
-        let b = prop("booth", ComicArt.goaBambooBooth("ANJUNA"), size: ComicArt.goaBoothSize, at: booth, scale: 0.9, grounded: false, z: -40)
-        boothSign(b, place: "FULL MOON PARTY")
+        let b = prop("booth", ComicArt.goaBambooBooth(""), size: ComicArt.goaBoothSize, at: booth, scale: 0.9, grounded: false, z: -40)
+        boothSign(b)
         boothDJ("dj", boothAt: booth, scale: 0.9, z: -40)
         // Lanterns strung from the palms to the booth's eaves
         strings = [
@@ -209,8 +212,8 @@ final class UVJungleScene: GoaScene {
         }
         cords.zPosition = -49.5
         let booth = CGPoint(x: 960, y: 160)
-        let b = prop("booth", ComicArt.goaBambooBooth("PSY TRANCE"), size: ComicArt.goaBoothSize, at: booth, scale: 0.85, grounded: false, z: -40)
-        boothSign(b, place: "UV JUNGLE")
+        let b = prop("booth", ComicArt.goaBambooBooth(""), size: ComicArt.goaBoothSize, at: booth, scale: 0.85, grounded: false, z: -40)
+        boothSign(b)
         boothDJ("dj", boothAt: booth, scale: 0.85, z: -40)
         light(0, at: CGPoint(x: 410, y: 650), color: .magenta, radius: 380, strength: 0.5)
         light(1, at: CGPoint(x: 960, y: 700), color: .cyan, radius: 460, strength: 0.5)
@@ -260,7 +263,7 @@ final class FleaMarketScene: GoaScene {
             local("seller-\(i)", at: CGPoint(x: x, y: bottom + 40), scale: 0.42, z: -43.5, mode: i % 2 == 0 ? 1 : 0, flipped: i % 2 == 1)
             prop("table-\(i)", ComicArt.goaStallTable(i), size: ComicArt.goaStallTableSize, at: CGPoint(x: x, y: bottom), scale: s, grounded: false, z: -43)
         }
-        prop("chai", ComicArt.goaChaiStand(), size: ComicArt.goaChaiSize, at: CGPoint(x: 1405, y: 150), scale: 0.44, grounded: false, z: -42)
+        prop("chai", ComicArt.goaChaiStand(), size: ComicArt.goaChaiSize, at: CGPoint(x: 1405, y: 150), scale: 0.44, grounded: true, z: 10)
     }
 
     /// The cow strolls across the market, in no hurry at all.
@@ -327,7 +330,7 @@ final class ChaporaScene: GoaScene {
         }
         // The drum circle
         for (i, x) in [CGFloat(260), 420, 580].enumerated() {
-            let d = local("drummer-\(i)", at: CGPoint(x: x, y: 170 - CGFloat(i % 2) * 30), scale: 0.62, z: 30 + CGFloat(i), mode: 7, flipped: i == 2)
+            let d = local("drummer-\(i)", at: CGPoint(x: x, y: 170 - CGFloat(i % 2) * 30), scale: 0.62, z: 30 + CGFloat(i), mode: 7, flipped: i == 2, onGround: true)
             if d.childNode(withName: "drum") == nil {
                 let drum = SKSpriteNode(texture: ComicArt.goaDjembe(i), size: ComicArt.goaDjembeSize)
                 drum.name = "drum"
@@ -457,9 +460,9 @@ final class SunriseScene: GoaScene {
         palm("palm-1", kind: 1, at: CGPoint(x: 1240, y: 250), scale: 0.9, z: -47)
         palm("palm-2", kind: 0, at: CGPoint(x: 1700, y: 220), scale: 1.0, z: -46, flipped: true)
         palm("palm-3", kind: 2, at: CGPoint(x: 120, y: 200), scale: 0.85, z: -46)
-        prop("chai", ComicArt.goaChaiStand(), size: ComicArt.goaChaiSize, at: CGPoint(x: 1560, y: 170), scale: 0.65, grounded: false, z: -42)
-        local("chai-wallah", at: CGPoint(x: 1680, y: 175), scale: 0.48, z: -42.5, mode: 0, flipped: true)
-        prop("bike", ComicArt.goaEnfield(), size: ComicArt.goaEnfieldSize, at: CGPoint(x: 360, y: 170), scale: 0.75, grounded: false, z: -42)
+        prop("chai", ComicArt.goaChaiStand(), size: ComicArt.goaChaiSize, at: CGPoint(x: 1560, y: 170), scale: 0.65, grounded: true, z: 10)
+        local("chai-wallah", at: CGPoint(x: 1680, y: 175), scale: 0.48, z: -42.5, mode: 0, flipped: true, onGround: true)
+        prop("bike", ComicArt.goaEnfield(), size: ComicArt.goaEnfieldSize, at: CGPoint(x: 360, y: 170), scale: 0.75, grounded: true, z: 10)
         for (i, p) in [CGPoint(x: 760, y: 250), CGPoint(x: 1080, y: 230)].enumerated() {
             let c = claim("cow-\(i)") { SKSpriteNode(texture: ComicArt.cow(), size: ComicArt.cowSize) }
             c.position = p

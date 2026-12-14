@@ -1,267 +1,148 @@
-// DJ Animator landing page: the intro curtain, a beat clock, scroll-driven stages and tap reactions.
+// DJ Animator landing page: fade-ins, the scene picker, and videos that only play while on screen.
 (() => {
   "use strict";
-  const BPM = 124;
-  const ASPECT = 16 / 9;
+  document.documentElement.classList.add("js");
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const startTime = performance.now();
-  const beatNow = () => ((performance.now() - startTime) / 1000) * (BPM / 60);
 
-  // ---------- Stages ----------
-  const acts = [...document.querySelectorAll(".act")].map((section) => {
-    const stage = section.querySelector(".stage");
-    const frame = section.querySelector(".frame");
-    const scenes = section.dataset.scenes.split(",").map((entry, index) => {
-      const [id, title, focus] = entry.split(":");
-      const data = window.SCENES[id];
-      const el = document.createElement("div");
-      el.className = "scene" + (index === 0 ? " is-on" : "");
-      const bg = document.createElement("img");
-      bg.className = "bg";
-      bg.src = `scenes/${id}/${data.bg}`;
-      bg.alt = "";
-      bg.decoding = "async";
-      if (index > 0 || section !== document.querySelector(".act")) bg.loading = "lazy";
-      el.append(bg);
-      const actors = data.crew.map((c, i) => {
-        const button = document.createElement("button");
-        button.className = "actor";
-        button.type = "button";
-        button.tabIndex = -1;
-        button.setAttribute("aria-label", "Make this character jump");
-        Object.assign(button.style, {
-          left: `${c.x * 100}%`, top: `${c.y * 100}%`, width: `${c.w * 100}%`, height: `${c.h * 100}%`,
-        });
-        const img = document.createElement("img");
-        img.src = `scenes/${id}/${c.src}`;
-        img.alt = "";
-        img.decoding = "async";
-        button.append(img);
-        el.append(button);
-        // Alternate on- and off-beat dancers, each with a little bounce of its own.
-        return { button, img, flip: c.flip, phase: i % 2 ? 0.5 : 0, amp: 4 + ((i * 7) % 5) };
-      });
-      frame.append(el);
-      return { id, title, focus: parseFloat(focus), el, actors };
+  // ---------- Fade-ins: the headline word by word on load, everything else as it scrolls in ----------
+  const title = document.querySelector(".hero-title");
+  title.querySelectorAll(".word").forEach((w, i) => { w.style.transitionDelay = `${120 + i * 70}ms`; });
+  requestAnimationFrame(() => requestAnimationFrame(() => title.classList.add("is-in")));
+
+  const revealer = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add("is-in");
+      revealer.unobserve(e.target);
+    }
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach((el) => revealer.observe(el));
+
+  // ---------- Media that doesn't load is left out, not shown broken ----------
+  function drop(el) {
+    const media = el.closest(".panel-media");
+    const box = media && el.closest(".panel-media figure, .thumbs button");
+    (box ?? el).hidden = true;
+    if (media && ![...media.querySelectorAll("img, video")].some((m) => !m.closest("[hidden]"))) media.hidden = true;
+  }
+  document.querySelectorAll("img, video[data-autoplay]").forEach((el) => {
+    if (el.tagName === "IMG" && el.complete && el.naturalWidth === 0 && el.src) drop(el);
+    el.addEventListener("error", () => drop(el));
+  });
+
+  // ---------- Videos play only while visible (and not at all with reduced motion) ----------
+  const player = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const v = e.target;
+      if (e.isIntersecting && !reduceMotion) {
+        if (v.preload === "none") v.preload = "auto";
+        v.play().catch(() => {});
+      } else {
+        v.pause();
+      }
+    }
+  }, { threshold: 0.25 });
+  document.querySelectorAll("video[data-autoplay]").forEach((v) => {
+    if (reduceMotion) v.removeAttribute("autoplay");
+    player.observe(v);
+  });
+
+  // ---------- The screen: the scenes take turns ----------
+  // Two stacked videos. The next scene loads in the back while the current one plays; shortly before the
+  // current one ends the next starts and fades in over it, so the cut never shows. The chips jump to a scene,
+  // and the turns carry on from there. Scenes whose video doesn't load are skipped.
+  const FADE = 0.8; // seconds, as in the CSS
+  const frame = document.querySelector(".screen-frame");
+  const layers = [...frame.querySelectorAll(".screen-video")];
+  const chips = [...document.querySelectorAll(".chip")];
+  const scenes = chips.map((c) => c.dataset.scene);
+  const broken = new Set();
+  let front = layers[0], back = layers[1];
+  let current = "pirates", queued = null, fading = false, visible = true;
+
+  const label = (scene) => chips.find((c) => c.dataset.scene === scene)?.textContent ?? scene;
+  const after = (scene) => {
+    for (let i = 1; i <= scenes.length; i++) {
+      const s = scenes[(scenes.indexOf(scene) + i) % scenes.length];
+      if (!broken.has(s)) return s;
+    }
+    return scene;
+  };
+  function mark(scene) {
+    chips.forEach((c) => {
+      const on = c.dataset.scene === scene;
+      c.classList.toggle("is-on", on);
+      c.setAttribute("aria-pressed", String(on));
     });
-    return {
-      section, stage, frame, scenes,
-      words: section.dataset.words.split(","),
-      label: section.querySelector(".label-scene"),
-      beats: [...section.querySelectorAll(".beats i")],
-      current: 0, progress: 0, visible: false,
-      size: { w: 0, h: 0, x: 0, y: 0 },
+  }
+  function load(video, scene) {
+    if (video.dataset.scene === scene) return;
+    video.dataset.scene = scene;
+    video.poster = `media/scene-${scene}.jpg`;
+    video.src = `media/scene-${scene}.mp4`;
+    video.load();
+  }
+  // Puts the next scene into the back layer, ready to go.
+  function queue(scene = after(current)) {
+    queued = scene;
+    load(back, scene);
+  }
+  function show(scene) {
+    if (fading) return;
+    if (scene !== queued) queue(scene);
+    fading = true;
+    current = scene;
+    mark(scene);
+    back.currentTime = 0;
+    const go = () => {
+      if (visible && !reduceMotion) back.play().catch(() => {});
+      back.classList.add("is-front");
+      back.removeAttribute("aria-hidden");
+      back.setAttribute("aria-label", `DJ Animator playing the ${label(scene)} act`);
+      front.classList.remove("is-front");
+      front.setAttribute("aria-hidden", "true");
+      setTimeout(() => {
+        front.pause();
+        [front, back] = [back, front];
+        fading = false;
+        queue();
+      }, FADE * 1000);
     };
-  });
-  const firstAct = acts[0];
-  const hero = document.querySelector(".hero");
-  const hint = document.querySelector(".hint");
-
-  // The frame covers the stage like the app's output; on narrow screens it pans across the scene with scrolling.
-  function layout() {
-    const vw = innerWidth, vh = innerHeight;
-    for (const act of acts) {
-      let w, h;
-      if (vw / vh > ASPECT) { w = vw; h = vw / ASPECT; } else { h = vh; w = vh * ASPECT; }
-      act.size = { w, h, vw, vh };
-      act.frame.style.width = `${w}px`;
-      act.frame.style.height = `${h}px`;
-    }
+    if (back.readyState >= 3) go(); else back.addEventListener("canplay", go, { once: true });
   }
 
-  function scroll() {
-    const vh = innerHeight;
-    for (const act of acts) {
-      const r = act.section.getBoundingClientRect();
-      act.visible = r.bottom > 0 && r.top < vh;
-      const span = Math.max(1, r.height - vh);
-      act.progress = Math.min(1, Math.max(0, -r.top / span));
-      const next = act.progress < 0.5 ? 0 : 1;
-      if (next !== act.current) {
-        act.scenes[act.current].el.classList.remove("is-on");
-        act.scenes[next].el.classList.add("is-on");
-        act.current = next;
-        act.label.textContent = act.scenes[next].title;
-      }
-    }
-    const heroAway = Math.min(1, Math.max(0, firstAct.progress / 0.12));
-    hero.style.opacity = String(1 - heroAway);
-    hero.style.transform = `translateY(${-heroAway * 30}px)`;
-  }
-
-  // ---------- Beat loop: dancers bob, the beat lights blink, the camera pumps and drifts ----------
-  function frameLoop() {
-    const beat = beatNow();
-    const inBar = Math.floor(beat) % 4;
-    const pump = reduceMotion ? 0 : Math.exp(-(beat % 1) * 6);
-    for (const act of acts) {
-      if (!act.visible) continue;
-      act.beats.forEach((dot, i) => dot.classList.toggle("is-on", i === inBar));
-      const { w, h, vw, vh } = act.size;
-      const scene = act.scenes[act.current];
-      // Slow camera: a gentle push-in over the act and a pan around the scene's crowd.
-      const p = act.progress;
-      const zoom = reduceMotion ? 1 : 1 + 0.07 * p + 0.006 * pump;
-      const sweep = reduceMotion ? 0 : (p % 0.5) * 2 - 0.5; // -0.5…0.5 within each scene
-      const narrow = vw / vh < ASPECT;
-      const focusX = scene.focus + sweep * (narrow ? 0.3 : 0.04);
-      let x = vw / 2 - focusX * w;
-      x = Math.min(0, Math.max(vw - w, x));
-      const y = (vh - h) * 0.7;
-      act.frame.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${zoom})`;
-      if (reduceMotion) continue;
-      for (const a of scene.actors) {
-        const t = (beat + a.phase) % 1;
-        const lift = Math.abs(Math.sin(Math.PI * t)) * a.amp;
-        const squash = 1 - 0.04 * Math.exp(-t * 8);
-        a.img.style.transform = `translateY(${-lift}%) scale(${a.flip ? -1 : 1}, ${squash})`;
-      }
-    }
-    requestAnimationFrame(frameLoop);
-  }
-
-  // Flips without the beat loop (reduced motion).
-  if (reduceMotion) {
-    for (const act of acts) for (const s of act.scenes) for (const a of s.actors) if (a.flip) a.img.style.transform = "scaleX(-1)";
-  }
-
-  // ---------- Reactions ----------
-  function jump(actor, delay = 0) {
-    if (actor.button.dataset.jumping) return;
-    actor.button.dataset.jumping = "1";
-    const spin = !reduceMotion && Math.random() < 0.35;
-    const keyframes = reduceMotion
-      ? [{ transform: "translateY(0)" }, { transform: "translateY(-25%)" }, { transform: "translateY(0)" }]
-      : [
-          { transform: "translateY(0) rotate(0)" },
-          { transform: `translateY(-70%) rotate(${spin ? 180 : 0}deg)`, offset: 0.45 },
-          { transform: `translateY(-70%) rotate(${spin ? 270 : 0}deg)`, offset: 0.55 },
-          { transform: `translateY(0) rotate(${spin ? 360 : 0}deg)` },
-        ];
-    const anim = actor.button.animate(keyframes, { duration: 700, delay, easing: "cubic-bezier(0.3, 0.7, 0.4, 1)" });
-    anim.onfinish = () => delete actor.button.dataset.jumping;
-  }
-
-  function everybodyJump(act) {
-    act.scenes[act.current].actors.forEach((a, i) => jump(a, (i % 5) * 50));
-  }
-
-  function burst(act, clientX, clientY) {
-    const r = act.stage.getBoundingClientRect();
-    const word = document.createElement("p");
-    word.className = "burst";
-    word.textContent = act.words[Math.floor(Math.random() * act.words.length)];
-    word.style.left = `${clientX - r.left}px`;
-    word.style.top = `${clientY - r.top}px`;
-    act.stage.append(word);
-    const tilt = (Math.random() - 0.5) * 18;
-    word.animate(
-      [
-        { transform: `scale(0.2) rotate(${tilt}deg)`, opacity: 0 },
-        { transform: `scale(1.15) rotate(${tilt}deg)`, opacity: 1, offset: 0.25 },
-        { transform: `scale(1) rotate(${tilt}deg)`, opacity: 1, offset: 0.7 },
-        { transform: `scale(1.05) translateY(-20px) rotate(${tilt}deg)`, opacity: 0 },
-      ],
-      { duration: reduceMotion ? 900 : 1100, easing: "ease-out" }
-    ).onfinish = () => word.remove();
-    if (!reduceMotion) fireworks(clientX, clientY);
-  }
-
-  for (const act of acts) {
-    act.stage.addEventListener("click", (e) => {
-      if (e.target.closest(".label, .hero, .hint")) return;
-      hint?.classList.add("is-done");
-      const button = e.target.closest(".actor");
-      const scene = act.scenes[act.current];
-      const actor = button && scene.actors.find((a) => a.button === button);
-      if (actor) jump(actor); else burst(act, e.clientX, e.clientY);
+  layers.forEach((v) => {
+    v.addEventListener("timeupdate", () => {
+      if (v !== front || fading || reduceMotion || !v.duration) return;
+      if (v.currentTime >= v.duration - FADE - 0.1) show(queued ?? after(current));
     });
-    act.section.querySelector(".jump-all").addEventListener("click", () => everybodyJump(act));
-  }
-  addEventListener("keydown", (e) => {
-    if (e.key.toLowerCase() !== "j" || e.metaKey || e.ctrlKey || e.altKey) return;
-    const act = acts.find((a) => a.visible);
-    if (act) everybodyJump(act);
+    // Ends before the fade started (a short clip, a slow tab): cut over right away.
+    v.addEventListener("ended", () => { if (v === front && !fading) show(queued ?? after(current)); });
+    v.addEventListener("error", () => {
+      const scene = v.dataset.scene ?? current;
+      broken.add(scene);
+      const chip = chips.find((c) => c.dataset.scene === scene);
+      if (chip) chip.hidden = true;
+      if (v !== back) return;
+      if (fading) { fading = false; current = front.dataset.scene; mark(current); }
+      queue();
+    });
   });
+  front.dataset.scene = current;
+  if (reduceMotion) { front.removeAttribute("autoplay"); front.loop = true; } else queue();
 
-  // ---------- Fireworks (one canvas over the page) ----------
-  const canvas = document.getElementById("sparks");
-  const ctx = canvas.getContext("2d");
-  const sparks = [];
-  const colors = ["#ffc81f", "#ff4f7b", "#4fe3ff", "#fff4dc", "#ff8a1f"];
-  function fireworks(x, y) {
-    const color = colors[Math.floor(Math.random() * colors.length)];
-    for (let i = 0; i < 36; i++) {
-      const a = (i / 36) * Math.PI * 2, speed = 3 + Math.random() * 4;
-      sparks.push({ x, y, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed, life: 1, color: Math.random() < 0.3 ? "#fff4dc" : color });
-    }
-    if (sparks.length === 36) requestAnimationFrame(drawSparks);
-  }
-  function drawSparks() {
-    const dpr = devicePixelRatio || 1;
-    if (canvas.width !== innerWidth * dpr) { canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr; }
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
-    for (let i = sparks.length - 1; i >= 0; i--) {
-      const s = sparks[i];
-      s.x += s.vx; s.y += s.vy; s.vy += 0.12; s.vx *= 0.97; s.life -= 0.02;
-      if (s.life <= 0) { sparks.splice(i, 1); continue; }
-      ctx.globalAlpha = s.life;
-      ctx.fillStyle = s.color;
-      ctx.beginPath(); ctx.arc(s.x, s.y, 3.2, 0, Math.PI * 2); ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-    if (sparks.length) requestAnimationFrame(drawSparks); else ctx.clearRect(0, 0, innerWidth, innerHeight);
-  }
+  // Plays only while on screen.
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (reduceMotion) return;
+    if (visible) front.play().catch(() => {}); else front.pause();
+  }, { threshold: 0.25 }).observe(frame);
 
-  // ---------- Intro: the red curtain, the title drops in, falls away, the curtain opens ----------
-  const intro = document.getElementById("intro");
-  const title = document.getElementById("intro-title");
-  title.innerHTML = [...title.textContent].map((c) => `<span class="ch">${c === " " ? "&nbsp;" : c}</span>`).join("");
-  const letters = [...title.querySelectorAll(".ch")];
-  const timers = [];
-  const later = (ms, fn) => timers.push(setTimeout(fn, ms));
-  let opened = false;
-
-  function open() {
-    if (opened) return;
-    opened = true;
-    timers.forEach(clearTimeout);
-    letters.forEach((l) => l.classList.add("is-down"));
-    title.classList.remove("is-hanging");
-    title.classList.add("is-falling");
-    setTimeout(() => intro.classList.add("is-open"), reduceMotion ? 0 : 250);
-    setTimeout(() => {
-      document.body.classList.remove("is-intro");
-      intro.classList.add("is-gone");
-    }, reduceMotion ? 300 : 2200);
-  }
-
-  function playIntro() {
-    if (reduceMotion) {
-      letters.forEach((l) => (l.style.transform = "none"));
-      later(1400, open);
-      return;
-    }
-    // Letters drop in one after another, like the app's curtain title typing itself out.
-    letters.forEach((l, i) => later(500 + i * 85, () => l.classList.add("is-down")));
-    later(500 + letters.length * 85 + 700, () => title.classList.add("is-hanging"));
-    later(3600, open);
-  }
-  intro.addEventListener("click", open);
-  addEventListener("keydown", (e) => { if (!opened && (e.key === "Enter" || e.key === " " || e.key === "Escape")) open(); });
-
-  // Start once the first scene is ready behind the curtain (or after 2.5 s at the latest).
-  const firstBg = firstAct.scenes[0].el.querySelector(".bg");
-  let started = false;
-  const start = () => { if (!started) { started = true; playIntro(); } };
-  if (firstBg.complete) start(); else { firstBg.addEventListener("load", start); firstBg.addEventListener("error", start); }
-  setTimeout(start, 2500);
-  if (location.hash && location.hash !== "#top") open(); // deep links skip the show
-
-  layout();
-  scroll();
-  addEventListener("resize", () => { layout(); scroll(); });
-  addEventListener("scroll", scroll, { passive: true });
-  requestAnimationFrame(frameLoop);
+  chips.forEach((c) => c.addEventListener("click", () => {
+    if (c.dataset.scene !== current) show(c.dataset.scene);
+  }));
+  document.querySelectorAll(".thumbs button").forEach((b) => b.addEventListener("click", () => {
+    if (b.dataset.scene !== current) show(b.dataset.scene);
+    document.querySelector(".screen").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+  }));
 })();

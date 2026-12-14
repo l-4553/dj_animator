@@ -2,8 +2,6 @@
 
 **Comic scenes that dance to your DJ set.** DJ Animator is a macOS app for a second screen or a projector. It listens to the music, finds the tempo, the beat and the drops, and puts on a show to match: pirates partying on a ship, a full moon party in Goa, fairy tales, a deep-sea town and more. Put your friends' faces on the crew and they dance along.
 
-![The pirate ship party, with the DJ's name on the sail](docs/images/scenes/pirates-shipParty.jpg)
-
 ![Some of the cast: pirates, a mermaid, a knight, a sea lion, Goa ravers, Hansel, the witch and the Bremen town musicians](docs/images/cast.png)
 
 ## What it does
@@ -19,10 +17,11 @@
 
 ## The acts
 
-| | | |
-|---|---|---|
-| ![Pirates: the castle](docs/images/scenes/pirates-castle.jpg) | ![Goa: full moon party at Anjuna](docs/images/scenes/goa-anjuna.jpg) | ![Goa: the Hilltop stage](docs/images/scenes/goa-hilltop.jpg) |
-| ![Märchen: Hansel and Gretel](docs/images/scenes/maerchen-haensel.jpg) | ![Märchen: the Town Musicians of Bremen](docs/images/scenes/maerchen-bremen.jpg) | ![Pirates: the ship party](docs/images/scenes/pirates-shipParty.jpg) |
+| | |
+|---|---|
+| ![Pirates: the ship party](docs/media/scene-pirates.jpg) | ![Halloween: the graveyard](docs/media/scene-halloween.jpg) |
+| ![Märchen: Hansel and Gretel](docs/media/scene-maerchen.jpg) | ![Tiefsee: the jellyfish disco](docs/media/scene-tiefsee.jpg) |
+| ![Sick Nature: the rave deck in the treetops](docs/media/scene-baumhaus.jpg) | ![Ski: après-ski](docs/media/scene-lizum.jpg) |
 
 - **Pirates:** an island, a beach, a ship party and a castle in the woods. Scenes slide away behind rolling clouds.
 - **Halloween:** a castle hall, a magic forest, a graveyard where skeletons climb out to dance, a dungeon and hell itself, where the devil stomps in every 16 bars.

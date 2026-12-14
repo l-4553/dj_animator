@@ -733,6 +733,27 @@ final class AppModel: ObservableObject {
                           after: env["DJANIMATOR_EXPORT_AFTER"].flatMap(Double.init) ?? 12)
             return
         }
+        if let dir = env["DJANIMATOR_RECORD"] {
+            // Landing page recording (see `Recorder`).
+            autoSwitch = false
+            if let scene = env["DJANIMATOR_SCENE"] { selectScene(scene) }
+            stage.djName = "DJ Animator"
+            if let t = env["DJANIMATOR_DROPMODE"].flatMap(Double.init) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + t) { [weak self] in self?.dropMode = true }
+            }
+            Recorder.run(stage: stage, view: output.skView, to: URL(fileURLWithPath: dir, isDirectory: true),
+                         after: env["DJANIMATOR_RECORD_AFTER"].flatMap(Double.init) ?? 25,
+                         seconds: env["DJANIMATOR_RECORD_SECONDS"].flatMap(Double.init) ?? 0,
+                         fps: env["DJANIMATOR_RECORD_FPS"].flatMap(Double.init) ?? 30,
+                         dancers: env["DJANIMATOR_RECORD_DANCERS"].flatMap(Int.init) ?? 3,
+                         moves: (env["DJANIMATOR_RECORD_MOVES"] ?? "").split(separator: ",").compactMap { name in
+                             PirateNode.Move.allCases.first { "\($0)" == name }
+                         },
+                         scene: env["DJANIMATOR_RECORD_SCENE"] != "0",
+                         beats: env["DJANIMATOR_RECORD_BEATS"].flatMap(Double.init) ?? 16,
+                         zoom: env["DJANIMATOR_RECORD_ZOOM"].flatMap(Double.init).map { CGFloat($0) } ?? 2)
+            return
+        }
         guard let dir = env["DJANIMATOR_SNAPSHOT_DIR"] else { return }
         let url = URL(fileURLWithPath: dir, isDirectory: true)
         try? FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)

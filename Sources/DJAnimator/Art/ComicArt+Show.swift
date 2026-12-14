@@ -129,8 +129,9 @@ extension ComicArt {
 
     /// One red velvet drape with deep folds and a gold fringe; its inner edge (the one that meets the
     /// other drape) is the texture's right side.
-    static func curtain() -> SKTexture {
-        texture("curtain", curtainSize, scale: 1) { c in
+    static func curtain() -> SKTexture { texture("curtain", curtainSize, scale: 1, drawCurtain) }
+
+    static func drawCurtain(_ c: CGContext) {
             let w = curtainSize.width, h = curtainSize.height
             let space = CGColorSpace(name: CGColorSpace.sRGB)!
             let dark = NSColor(srgbRed: 0.32, green: 0.02, blue: 0.04, alpha: 1).cgColor
@@ -161,14 +162,14 @@ extension ComicArt {
             c.setStrokeColor(ink.cgColor); c.setLineWidth(8)
             c.move(to: CGPoint(x: w - 4, y: 0)); c.addLine(to: CGPoint(x: w - 4, y: h)); c.strokePath()
             c.move(to: CGPoint(x: 0, y: 28)); c.addLine(to: CGPoint(x: w, y: 28)); c.strokePath()
-        }
     }
 
     static let valanceSize = CGSize(width: 2000, height: 190)
 
     /// The scalloped pelmet across the top of the stage.
-    static func valance() -> SKTexture {
-        texture("valance", valanceSize, scale: 1) { c in
+    static func valance() -> SKTexture { texture("valance", valanceSize, scale: 1, drawValance) }
+
+    static func drawValance(_ c: CGContext) {
             let w = valanceSize.width, h = valanceSize.height
             let p = CGMutablePath()
             p.move(to: CGPoint(x: 0, y: h))
@@ -198,6 +199,5 @@ extension ComicArt {
             for i in 0..<n {
                 inked(c, ellipse(CGFloat(i) * sw + sw / 2, 30, 9, 12), Palette.gold, line: 3)
             }
-        }
     }
 }

@@ -1,103 +1,136 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DJ Animator: comic scenes that dance to your DJ set</title>
-<meta name="description" content="A free macOS app that listens to your DJ set, finds the beat and puts on a comic show: pirates, Goa beach parties, fairy tales and more.">
-<meta name="theme-color" content="#3a0a1e">
-<meta property="og:title" content="DJ Animator">
-<meta property="og:description" content="Comic scenes that dance to your DJ set. Free for macOS.">
-<meta property="og:image" content="scenes/pirates-shipParty/bg.jpg">
-<link rel="icon" href="icon.png">
-<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DJ Animator: comic scenes that dance to your DJ set</title>
+  <meta name="description" content="A free macOS app for a second screen or projector. It hears tempo, beat and drops, and puts on a comic show to match, with your friends' faces on the crew.">
+  <meta property="og:title" content="DJ Animator">
+  <meta property="og:description" content="Comic scenes that dance to your DJ set. Free for macOS.">
+  <meta property="og:image" content="media/scene-pirates.jpg">
+  <meta name="theme-color" content="#ffc81f">
+  <link rel="icon" href="icon.png">
+  <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body class="is-intro">
+<body>
+  <header class="bar">
+    <a class="wordmark" href="#top">DJ Animator</a>
+    <a class="pill" href="https://github.com/l-4553/dj_animator">GitHub</a>
+  </header>
 
-<!-- On load: only the red curtain, then the title drops in, falls away and the curtain opens. -->
-<div class="intro" id="intro" aria-hidden="true">
-  <div class="curtain-half curtain-left"></div>
-  <div class="curtain-half curtain-right"></div>
-  <div class="valance"></div>
-  <p class="intro-title" id="intro-title">DJ Animator</p>
-</div>
-
-<header class="bar">
-  <a class="wordmark" href="#top">DJ Animator</a>
-  <a class="bar-link" href="#get">Get it</a>
-</header>
-
-<main id="top">
-  <h1 class="visually-hidden">DJ Animator: comic scenes that dance to your DJ set</h1>
-
-  <!-- Each act: a sticky stage; scrolling moves the camera and switches to its second scene. -->
-  <section class="act" data-act="pirates" data-words="YARR!,AHOY!,KAWUMM!,YO HO HO!,LAND HO!"
-           data-scenes="pirates-shipParty:Ship party:0.62,pirates-castle:The castle:0.5" aria-label="Pirates">
-    <div class="stage">
-      <div class="frame"></div>
-      <div class="hero">
-        <p class="hero-kicker">For macOS</p>
-        <h2 class="hero-line">Comic scenes that dance to your DJ&nbsp;set.</h2>
-        <p class="hero-copy">DJ Animator listens to the music, finds the beat and puts on a show. Scroll through three of its acts.</p>
-      </div>
-      <p class="hint">Tap a character to make them jump. Tap anywhere else for&nbsp;fireworks.</p>
-      <div class="label">
-        <p class="label-act">Pirates</p>
-        <p class="label-scene" aria-live="polite">Ship party</p>
-        <div class="label-row">
-          <span class="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <button class="jump-all" type="button"><kbd>J</kbd> Everybody jump</button>
+  <main id="top">
+    <!-- Hero: what it is, and the app itself playing -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="kicker reveal">Free for macOS</p>
+        <h1 class="hero-title">
+          <span class="word">Comic</span> <span class="word">scenes</span> <span class="word">that</span>
+          <span class="word">dance</span> <span class="word">to</span> <span class="word">your</span>
+          <span class="word hl">DJ&nbsp;set.</span>
+        </h1>
+        <p class="lead reveal" style="--i:3">DJ Animator listens to the music, finds the beat and the drops, and puts on a show on your second screen or projector. Your friends dance along as the crew.</p>
+        <div class="actions reveal" style="--i:4">
+          <a class="button" href="#get">Get DJ Animator</a>
+          <a class="button ghost" href="https://github.com/l-4553/dj_animator">View the source</a>
         </div>
       </div>
-    </div>
-  </section>
 
-  <section class="act" data-act="goa" data-words="SHANTI!,OM!,GOA!,NAMASTE!,FULL MOON!"
-           data-scenes="goa-anjuna:Full moon at Anjuna:0.5,goa-hilltop:Hilltop:0.5" aria-label="Goa">
-    <div class="stage">
-      <div class="frame"></div>
-      <div class="label">
-        <p class="label-act">Goa</p>
-        <p class="label-scene" aria-live="polite">Full moon at Anjuna</p>
-        <div class="label-row">
-          <span class="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <button class="jump-all" type="button"><kbd>J</kbd> Everybody jump</button>
+      <figure class="screen reveal" style="--i:2">
+        <nav class="picker" aria-label="Pick a scene">
+          <button type="button" class="chip is-on" data-scene="pirates" aria-pressed="true">Pirates</button>
+          <button type="button" class="chip" data-scene="halloween" aria-pressed="false">Halloween</button>
+          <button type="button" class="chip" data-scene="maerchen" aria-pressed="false">Fairy Tales</button>
+          <button type="button" class="chip" data-scene="tiefsee" aria-pressed="false">Deep Sea</button>
+          <button type="button" class="chip" data-scene="baumhaus" aria-pressed="false">Sick Nature</button>
+          <button type="button" class="chip" data-scene="lizum" aria-pressed="false">Ski</button>
+          <button type="button" class="chip" data-scene="goa" aria-pressed="false">Goa</button>
+        </nav>
+        <div class="screen-stage">
+          <div class="screen-frame">
+          <video class="screen-video is-front" src="media/scene-pirates.mp4" poster="media/scene-pirates.jpg" muted playsinline autoplay preload="auto" aria-label="DJ Animator playing the Pirates act"></video>
+          <video class="screen-video" muted playsinline preload="auto" aria-hidden="true"></video>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="act" data-act="maerchen" data-words="HOKUSPOKUS!,SIMSALABIM!,KNUSPER!,ABRAKADABRA!,HEXHEX!"
-           data-scenes="maerchen-haensel:Hansel and Gretel:0.55,maerchen-bremen:Town Musicians of Bremen:0.55" aria-label="Fairy tales">
-    <div class="stage">
-      <div class="frame"></div>
-      <div class="label">
-        <p class="label-act">Fairy Tales</p>
-        <p class="label-scene" aria-live="polite">Hansel and Gretel</p>
-        <div class="label-row">
-          <span class="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <button class="jump-all" type="button"><kbd>J</kbd> Everybody jump</button>
+        <img class="dancer dancer-hero" src="media/dancer-moonwalk.webp" alt="" width="200" height="400" loading="lazy">
         </div>
-      </div>
-    </div>
-  </section>
+      </figure>
+    </section>
 
-  <!-- The curtain closes again: where the download will go. -->
-  <section class="finale" id="get">
-    <div class="valance"></div>
-    <div class="finale-body">
-      <h2 class="finale-title">DJ Animator</h2>
-      <p class="finale-copy">Free for macOS&nbsp;15 and later. Seven acts, a soundboard for your own sounds, and your friends' faces on the crew.</p>
-      <p class="finale-note">Downloads are coming soon. Until then, you can build it from the source.</p>
-      <a class="button" href="https://github.com/l-4553/dj_animator">View the source on GitHub</a>
-      <p class="finale-small">Characters and scenery are drawn in code by the app itself.</p>
-    </div>
-  </section>
-</main>
+    <!-- The big four -->
+    <section class="features" aria-label="Features">
+      <article class="panel panel-drop reveal">
+        <div class="panel-media">
+          <video data-autoplay src="media/drop.mp4" poster="media/drop.jpg" muted loop playsinline preload="none" aria-label="A drop hitting the castle scene"></video>
+          <span class="bang" aria-hidden="true">DROP!</span>
+        </div>
+        <div class="panel-text">
+          <h2>It hears the drop</h2>
+          <p>Tempo, beat and drops come straight from the music, from any app on the Mac or a microphone in the room. When the drop hits, the whole scene goes off.</p>
+        </div>
+      </article>
 
-<canvas class="sparks" id="sparks" aria-hidden="true"></canvas>
-<script src="scenes.js"></script>
-<script src="main.js"></script>
+      <article class="panel panel-moves reveal" style="--i:1">
+        <div class="panel-media moves">
+          <figure><img src="media/dancer-salto.webp" alt="" loading="lazy"><figcaption>Salto</figcaption></figure>
+          <figure><img src="media/dancer-robot.webp" alt="" loading="lazy"><figcaption>Robot</figcaption></figure>
+          <figure><img src="media/dancer-headbang.webp" alt="" loading="lazy"><figcaption>Headbang</figcaption></figure>
+        </div>
+        <div class="panel-text">
+          <h2>17 dance moves</h2>
+          <p>Moonwalk, worm, handstand, salto, robot and more, every one on the beat. Musicians grab a guitar, a cello or an accordion and play along.</p>
+        </div>
+      </article>
+
+      <article class="panel panel-faces reveal">
+        <div class="panel-media faces">
+          <div class="photo" aria-hidden="true"><span>photo.jpg</span></div>
+          <svg class="arrow" viewBox="0 0 120 60" aria-hidden="true"><path d="M6 40 C 40 4, 80 4, 106 30" /><path d="M92 30 L108 32 L102 16" /></svg>
+          <img src="media/dancer-hiphop.webp" alt="" loading="lazy">
+          <span class="bubble" aria-hidden="true">That's me!</span>
+        </div>
+        <div class="panel-text">
+          <h2>Your friends are the crew</h2>
+          <p>Drop photos into a folder. DJ Animator cuts out the faces by itself and puts them on the pirates, witches, divers and ravers, even while the show is running.</p>
+        </div>
+      </article>
+
+      <article class="panel panel-scenes reveal" style="--i:1">
+        <div class="panel-media thumbs">
+          <button type="button" data-scene="halloween"><img src="media/scene-halloween.jpg" alt="Halloween" loading="lazy"></button>
+          <button type="button" data-scene="tiefsee"><img src="media/scene-tiefsee.jpg" alt="Deep Sea" loading="lazy"></button>
+          <button type="button" data-scene="lizum"><img src="media/scene-lizum.jpg" alt="Ski" loading="lazy"></button>
+          <button type="button" data-scene="goa"><img src="media/scene-goa.jpg" alt="Goa" loading="lazy"></button>
+        </div>
+        <div class="panel-text">
+          <h2>7 acts, 38 scenes</h2>
+          <p>Pirates, Halloween, fairy tales, a deep-sea town, tree houses, a ski day and a Goa full moon party. The scenes change with the energy of the set, and every one has a big moment on the drop.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- The rest, briefly -->
+    <section class="more">
+      <h2 class="section-title reveal">Built for the gig</h2>
+      <ul class="cards">
+        <li class="card reveal"><h3>Soundboard</h3><p>Every sound file becomes a key. Its name pops up on stage, and a cannon or a scream gets its own picture.</p></li>
+        <li class="card reveal" style="--i:1"><h3>Live FX</h3><p>Echo, reverb, filter, roll and pitch on the music itself, timed to the beat.</p></li>
+        <li class="card reveal" style="--i:2"><h3>Your name on stage</h3><p>On the signs, booths and banners in the scenes, and on the curtain before the show.</p></li>
+        <li class="card reveal" style="--i:3"><h3>Show keys</h3><p>Strobe, lightning, fireworks, a siren, and everybody jumps.</p></li>
+      </ul>
+      <img class="dancer dancer-more" src="media/dancer-handstand.webp" alt="" loading="lazy">
+    </section>
+  </main>
+
+  <footer class="get" id="get">
+    <div class="get-body reveal">
+      <h2 class="get-title">Downloads are coming soon</h2>
+      <p>DJ Animator is free, for macOS 15 and later. Until the first release you can build it from the source.</p>
+      <a class="button" href="https://github.com/l-4553/dj_animator">Get the source on GitHub</a>
+      <p class="small">Every character and scene is drawn in code by the app itself.</p>
+    </div>
+    <img class="dancer dancer-get" src="media/dancer-worm.webp" alt="" loading="lazy">
+  </footer>
+
+  <script src="main.js"></script>
 </body>
 </html>

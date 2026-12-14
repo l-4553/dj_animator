@@ -58,6 +58,9 @@ final class Critter: SKNode {
     var glows = false
     /// The sprites that light up on the accent (plain, untinted ones; found once).
     var shineSprites: [SKSpriteNode]?
+    /// Where it was last frame and how fast it travels (points per second, smoothed), for the beat accent.
+    var lastSpot: CGPoint?
+    var pace: CGFloat = 0
 
     init(tick: ((Critter, CritterFrame) -> Void)? = nil) {
         self.tick = tick

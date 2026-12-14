@@ -605,11 +605,37 @@ final class Stage: SKScene {
 
     // MARK: - Frame loop & events
 
+    /// Debug recording (see `Recorder`): while set, the recorder steps the stage frame by frame on this clock
+    /// (it calls `update` with `time`), the music stays as it was, and the camera holds the wide shot.
+    final class RecordClock {
+        /// Virtual time, on the music's clock.
+        var time: CFTimeInterval
+        /// The music as it was when the recording started; the clock carries the beat on from there.
+        let music: MusicState
+        init(music: MusicState, time: CFTimeInterval) { self.music = music; self.time = time }
+    }
+    var recordClock: RecordClock? {
+        didSet {
+            // Start on the wide shot right away (no glide out of a close-up).
+            guard recordClock != nil else { return }
+            shot = .wide
+            camCenter = Shot.wide.center
+            camZoom = minZoom
+        }
+    }
+
     override func update(_ currentTime: TimeInterval) {
         let dt = CGFloat(lastTime == 0 ? 1.0 / 60 : max(0, min(0.1, currentTime - lastTime)))
         lastTime = currentTime
         if Self.logsFPS { logFPS(dt) }
-        music = context.music()
+        if let clock = recordClock {
+            // A steady track: the snapshot's levels, with a kick on every beat.
+            music = clock.music
+            let phase = music.beatPhase(at: clock.time)
+            music.kick = Float(exp(-phase * 7)) * max(0.7, clock.music.kick)
+        } else {
+            music = context.music()
+        }
         // Gentle start after the curtain opens: everything reacts less, and no drop-strength vibe yet.
         if show.warmingUp && !show.dropMode {
             let k = Float(show.intensity)
@@ -617,7 +643,7 @@ final class Stage: SKScene {
             music.low *= k; music.mid *= k; music.high *= k
             if music.vibe == .drop { music.vibe = .build }
         }
-        beat = music.beatPosition(at: CACurrentMediaTime()) + (offBeat ? 0.5 : 0)
+        beat = music.beatPosition(at: recordClock?.time ?? CACurrentMediaTime()) + (offBeat ? 0.5 : 0)
 
         for p in crew + leaving where p.parent != nil {
             p.step(dt: dt)
@@ -666,8 +692,8 @@ final class Stage: SKScene {
             } else if key.hasPrefix("cloud"), !isMoving(node) {
                 // Drift, with a short push on every beat.
                 let speed = node.userData?["speed"] as? CGFloat ?? 20
-                let push = pow(1 - CGFloat(beat - floor(beat)), 3)
-                node.position.x += speed * dt * (1 + CGFloat(music.energy)) * (1 + 4 * push)
+                let push = pow(1 - CGFloat(beat - floor(beat)), 6)
+                node.position.x += speed * dt * (1 + CGFloat(music.energy)) * (0.88 + 0.5 * push)
                 if node.position.x > size.width + 200 { node.position.x = -200 }
             }
         }
@@ -679,7 +705,7 @@ final class Stage: SKScene {
                 critter.partsFlattened = true
                 critter.flattenParts()
             }
-            let rush = accent(critter)
+            let rush = accent(critter, dt: dt)
             critter.tick?(critter, CritterFrame(beat: beat, energy: music.energy, kick: music.kick, dt: dt * rush, time: currentTime))
         }
         updateSideFaces()
@@ -692,7 +718,7 @@ final class Stage: SKScene {
     /// The critter's beat accent this frame: it lights up (if it `glows`) and moves faster right on its accent, and a little
     /// slower in between, so on average it keeps its pace (the hit curve (1-p)³ averages ¼ over a beat).
     /// Returns the time factor for its tick; its SKActions (flying across, crawling, walking in) follow `speed`.
-    private func accent(_ c: Critter) -> CGFloat {
+    private func accent(_ c: Critter, dt: CGFloat) -> CGFloat {
         if c.shineSprites == nil {
             var sprites: [SKSpriteNode] = []
             func collect(_ n: SKNode) {
@@ -711,7 +737,22 @@ final class Stage: SKScene {
         let a = c.accent * (0.3 + 0.7 * CGFloat(music.energy)) * show.intensity
         let glow = SKAttributeValue(float: Float(0.45 * a * hit))
         for s in c.shineSprites ?? [] { s.setValue(glow, forAttribute: "a_glow") }
-        let rush = max(0.3, 1 + 1.6 * a * (hit - 0.25))
+        // How fast it's travelling (its own pace, without the accent): something crossing the picture only
+        // gets a short, small push on the beat (+40 % at most, a sharper curve that averages 1/7), or a
+        // flyer would lurch from 0.6× to 2.2× its pace every beat. Dancing on the spot keeps the full accent.
+        let spot = c.position
+        if let last = c.lastSpot, dt > 0 {
+            let pace = hypot(spot.x - last.x, spot.y - last.y) / dt / max(0.3, c.speed)
+            c.pace += (pace - c.pace) * min(1, dt * 4)
+        }
+        c.lastSpot = spot
+        let rush: CGFloat
+        if c.pace > 60 {
+            let push = hit * hit
+            rush = 1 + 0.45 * a * (push - 1.0 / 7)
+        } else {
+            rush = max(0.3, 1 + 1.6 * a * (hit - 0.25))
+        }
         c.speed = isMoving(c) ? 1 : rush
         return rush
     }
@@ -927,7 +968,7 @@ final class Stage: SKScene {
     }
 
     private func nextShot() {
-        guard let current, !current.shots.isEmpty else { shot = .wide; return }
+        guard let current, !current.shots.isEmpty, recordClock == nil else { shot = .wide; return }
         if shot != .wide && Double.random(in: 0...1) < 0.5 {
             shot = .wide
         } else {

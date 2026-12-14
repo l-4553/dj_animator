@@ -174,8 +174,11 @@ extension ComicArt {
             // Thatched roof
             inked(c, gpath([(0, 330), (640, 330), (590, 400), (50, 400)]), G.rgb(0xC9A45A))
             for x in stride(from: CGFloat(20), to: 640, by: 26) { gline(c, CGPoint(x: x, y: 334), CGPoint(x: x + 14, y: 396), G.rgb(0x8E6E2E), 3) }
-            inked(c, CGPath(roundedRect: CGRect(x: 170, y: 368, width: 300, height: 58), cornerWidth: 10, cornerHeight: 10, transform: nil), G.night, line: 5)
-            glabel(c, sign, at: CGPoint(x: 320, y: 376), size: 40, color: G.neon[3])
+            // The name board (left empty for the DJ's own sign on top, see `GoaScene.boothSign`).
+            if !sign.isEmpty {
+                inked(c, CGPath(roundedRect: CGRect(x: 170, y: 368, width: 300, height: 58), cornerWidth: 10, cornerHeight: 10, transform: nil), G.night, line: 5)
+                glabel(c, sign, at: CGPoint(x: 320, y: 376), size: 40, color: G.neon[3])
+            }
             // The table, with a tie-dye spiral cloth
             let cloth = CGPath(roundedRect: CGRect(x: 60, y: 0, width: 520, height: goaBoothTable), cornerWidth: 8, cornerHeight: 8, transform: nil)
             inked(c, cloth, G.fabrics[3])

@@ -119,7 +119,10 @@ final class PirateNode: SKNode {
     /// Up a tree or similar: scenes must not snap this pirate to the ground.
     var aloft = false
 
-    var isBusy: Bool { antic != nil || mount != nil }
+    /// Debug recording: dances only this move, and scenes leave the pirate alone (see `Recorder`).
+    var lockedMove: Move? { didSet { if let m = lockedMove { move = m } } }
+
+    var isBusy: Bool { antic != nil || mount != nil || lockedMove != nil }
 
     /// The beat the current move started (or the pirate landed from a jump), the latest beat animated,
     /// and the move waiting for the current one to finish (see `want`).
@@ -303,6 +306,7 @@ final class PirateNode: SKNode {
 
     /// Picks a different dance move (drinking only for pirates who carry a bottle, or sometimes anyway).
     func randomizeMove() {
+        guard lockedMove == nil else { return }
         var options = costume.moves.filter { $0 != move && ($0 != .drink || item == .bottle || Int.random(in: 0..<4) == 0) }
         options.shuffle()
         want(options[0])
@@ -310,6 +314,7 @@ final class PirateNode: SKNode {
 
     /// Switches to `next` once the current move has run its course.
     func want(_ next: Move) {
+        guard lockedMove == nil else { return }
         if beatNow - moveSince < Self.moveBeats { nextMove = next } else { move = next }
     }
 

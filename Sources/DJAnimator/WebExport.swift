@@ -8,9 +8,13 @@ import SpriteKit
 /// - `crew-N.png`: each crew member cut out,
 /// - `scene.json`: where each one stands, as fractions of the frame (top-left origin), back to front,
 /// - `char-<kind>-N.png`: the side characters (witch, troll, …) cut out on their own,
-/// - `full.png` and `check.png`: the real frame and the set recomposed from the parts, to compare.
+/// - `full.png` and `check.png`: the real frame and the set recomposed from the parts, to compare,
+/// - `curtain.png` and `valance.png`: the stage curtain's drape and pelmet.
+/// Everything is rendered at `resolution`× the 1920×1080 canvas, sharp on Retina screens and phones.
 @MainActor
 enum WebExport {
+    static let resolution: CGFloat = 2
+
     struct Actor: Encodable {
         let src: String
         let x: Double, y: Double, w: Double, h: Double
@@ -37,7 +41,14 @@ enum WebExport {
         stage.isPaused = true
         stage.cam.position = CGPoint(x: canvas.width / 2, y: canvas.height / 2)
         stage.cam.zRotation = 0
-        stage.cam.setScale(1 / 1.035)
+        // A scene twice the size seeing the same part of the set: the camera zooms in by as much, and its own
+        // children (screen-space overlays) grow to match.
+        stage.size = CGSize(width: canvas.width * resolution, height: canvas.height * resolution)
+        stage.cam.setScale(1 / (1.035 * resolution))
+        for node in stage.cam.children {
+            node.position = CGPoint(x: node.position.x * resolution, y: node.position.y * resolution)
+            node.xScale *= resolution; node.yScale *= resolution
+        }
         // Only the set itself: no drop-mode sunburst, zoom blur or pad tint, no comic burst words (screen bursts
         // sit on the camera at z ≥ 450, word pops in the set at 450).
         stage.content.shouldEnableEffects = false
@@ -45,7 +56,7 @@ enum WebExport {
             node.isHidden = true
         }
         stage.content.enumerateChildNodes(withName: "//*") { node, _ in if node.zPosition == 450 { node.isHidden = true } }
-        let visible = CGSize(width: canvas.width * stage.cam.xScale, height: canvas.height * stage.cam.yScale)
+        let visible = CGSize(width: canvas.width / 1.035, height: canvas.height / 1.035)
         let origin = CGPoint(x: stage.cam.position.x - visible.width / 2, y: stage.cam.position.y - visible.height / 2)
 
         guard let full = render(stage, in: view) else { return }
@@ -62,7 +73,7 @@ enum WebExport {
         var actors: [Actor] = []
         var parts: [(CGImage, CGRect, Bool)] = []
         for p in crew {
-            guard let parent = p.parent, let image = render(p, in: view) else { continue }
+            guard let parent = p.parent, let image = renderLarge(p, in: view) else { continue }
             // The cut-out covers the pirate's accumulated frame; map its corners to the frozen frame.
             let f = p.calculateAccumulatedFrame()
             let corners = [CGPoint(x: f.minX, y: f.minY), CGPoint(x: f.maxX, y: f.maxY)].map { stage.convert($0, from: parent) }
@@ -84,7 +95,7 @@ enum WebExport {
         var count: [String: Int] = [:]
         stage.content.enumerateChildNodes(withName: "//*") { node, _ in
             guard let critter = node as? Critter, !critter.kind.isEmpty, !critter.isHidden, critter.alpha > 0.05,
-                  critter.parent != nil, let image = render(critter, in: view) else { return }
+                  critter.parent != nil, let image = renderLarge(critter, in: view) else { return }
             let n = count[critter.kind, default: 0]
             count[critter.kind] = n + 1
             let flip = stage.convert(CGPoint(x: 1, y: 0), from: critter).x < stage.convert(.zero, from: critter).x
@@ -95,11 +106,21 @@ enum WebExport {
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         try? encoder.encode(Layout(bg: "bg.jpg", crew: actors)).write(to: dir.appendingPathComponent("scene.json"))
         if let check = recompose(bg, parts) { write(check, to: dir.appendingPathComponent("check.png")) }
+        write(ComicArt.image(ComicArt.curtainSize, scale: resolution, ComicArt.drawCurtain), to: dir.appendingPathComponent("curtain.png"))
+        write(ComicArt.image(ComicArt.valanceSize, scale: resolution, ComicArt.drawValance), to: dir.appendingPathComponent("valance.png"))
         NSLog("DJ Animator export: %d crew to %@", actors.count, dir.path)
     }
 
     private static func render(_ node: SKNode, in view: SKView) -> CGImage? {
         view.texture(from: node)?.cgImage()
+    }
+
+    /// A node on its own at `resolution`× its size on screen (scaled up for the render, so its shapes stay sharp).
+    private static func renderLarge(_ node: SKNode, in view: SKView) -> CGImage? {
+        let (sx, sy) = (node.xScale, node.yScale)
+        node.xScale = sx * resolution; node.yScale = sy * resolution
+        defer { node.xScale = sx; node.yScale = sy }
+        return render(node, in: view)
     }
 
     private static func globalZ(_ node: SKNode) -> CGFloat {

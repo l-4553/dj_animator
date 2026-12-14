@@ -54,8 +54,6 @@ final class ShipPartyScene: ActScene {
 
         // Detail: barrels on deck, a parrot in the crow's nest, sharks and the mermaid nearby.
         let r = rocker(of: ship)
-        // The DJ's name on a banner lashed under the topsail's yard (rocks and sails with the ship)
-        djSign(on: r, at: CGPoint(x: ComicArt.shipMastX - ComicArt.shipSize.width / 2, y: 536), width: 250, height: 84, style: .cloth, mount: .ropes(12), z: 0.2)
         if r.childNode(withName: "barrel") == nil {
             for (x, z) in [(-345.0, 3.0), (-300.0, 2.5), (335.0, 3.0)] {
                 let b = SKSpriteNode(texture: ComicArt.barrel(), size: ComicArt.barrelSize)
