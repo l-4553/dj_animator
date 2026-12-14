@@ -3,8 +3,8 @@
 # folder, so no photos from your faces folder):
 # - scene-<act>.mp4 / .jpg: a 4-bar loop of one scene per act (the scene picker), and drop.mp4 / .jpg: a drop,
 # - dancer-<move>.webp: single crew members locked into one dance move, cut out (animated WebP with alpha).
-# Each run is a hidden debug instance on a virtual clock (see Sources/DJAnimator/Recorder.swift), so loops are
-# smooth and seamless. Needs an unlocked screen, ffmpeg, img2webp and ImageMagick. Run: scripts/record-web.sh [only]
+# Each run is a hidden debug instance that renders the show offscreen, frame by frame in real time (see
+# Sources/DJAnimator/Recorder.swift). Needs an unlocked screen, ffmpeg, img2webp and ImageMagick. Run: scripts/record-web.sh [only]
 # (`only` limits it to names containing that text, e.g. `scene-goa` or `dancer`).
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -34,11 +34,12 @@ scene() {
     local name=$1
     [[ "$name" == *"$ONLY"* ]] || return 0
     record "$@" DJANIMATOR_RECORD_DANCERS=0
-    ffmpeg -loglevel error -y -framerate 30 -i "$TMP/$name/scene/%04d.png" \
+    ffmpeg -loglevel error -y -f rawvideo -pix_fmt bgra -s 1920x1080 -framerate 30 -i "$TMP/$name/scene.raw" \
         -vf "scale=1280:-2:flags=lanczos" -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -movflags +faststart -an \
         "docs/media/$name.mp4"
-    magick "$TMP/$name/scene/0000.png" -resize 1280x -quality 78 "docs/media/$name.jpg"
-    echo "Recorded $name ($(du -h "docs/media/$name.mp4" | cut -f1))"
+    ffmpeg -loglevel error -y -i "docs/media/$name.mp4" -frames:v 1 -q:v 4 "docs/media/$name.jpg"
+    rm -f "$TMP/$name/scene.raw"
+    echo "Recorded $name ($(du -h "docs/media/$name.mp4" | cut -f1), $(cat "$TMP/$name/info.json"))"
 }
 
 # dancers <act> <scene> <move,move…>: each move on its own crew member, two bars, trimmed to the moves' reach.

@@ -22,6 +22,7 @@
 | ![Pirates: the ship party](docs/media/scene-pirates.jpg) | ![Halloween: the graveyard](docs/media/scene-halloween.jpg) |
 | ![Märchen: Hansel and Gretel](docs/media/scene-maerchen.jpg) | ![Tiefsee: the jellyfish disco](docs/media/scene-tiefsee.jpg) |
 | ![Sick Nature: the rave deck in the treetops](docs/media/scene-baumhaus.jpg) | ![Ski: après-ski](docs/media/scene-lizum.jpg) |
+| ![Goa: full moon party at Anjuna](docs/media/scene-goa.jpg) | ![Pirates: the castle on the drop](docs/media/drop.jpg) |
 
 - **Pirates:** an island, a beach, a ship party and a castle in the woods. Scenes slide away behind rolling clouds.
 - **Halloween:** a castle hall, a magic forest, a graveyard where skeletons climb out to dance, a dungeon and hell itself, where the devil stomps in every 16 bars.

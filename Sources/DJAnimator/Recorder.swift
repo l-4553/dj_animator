@@ -4,9 +4,9 @@ import SpriteKit
 
 /// Debug: `DJANIMATOR_RECORD=/dir` (with `DJANIMATOR_ACT`, `DJANIMATOR_SCENE` and `DJANIMATOR_DEMO=1`) records the
 /// running scene for the landing page, then quits. After `DJANIMATOR_RECORD_AFTER` seconds it captures
-/// `DJANIMATOR_RECORD_SECONDS` (default: `DJANIMATOR_RECORD_BEATS`, 16, a seamless loop) at `DJANIMATOR_RECORD_FPS`, on a virtual
-/// clock (see `Stage.RecordClock`):
-/// - `scene/NNNN.png`: the whole output frame,
+/// `DJANIMATOR_RECORD_SECONDS` (default: `DJANIMATOR_RECORD_BEATS`, 16, a seamless loop) at `DJANIMATOR_RECORD_FPS`,
+/// rendered offscreen in real time (see `Stage.RecordClock`):
+/// - `scene.raw`: the whole output frame, raw 1920×1080 BGRA frames one after another,
 /// - `dancer-K/NNNN.png`: the `DJANIMATOR_RECORD_DANCERS` biggest crew members (or one per move in
 ///   `DJANIMATOR_RECORD_MOVES`, e.g. `salto,robot`, each locked into that move; `DJANIMATOR_RECORD_SCENE=0` skips the frame), each cut out on its own at `DJANIMATOR_RECORD_ZOOM`× (2) on
 ///   a transparent canvas that stays put (they dance on the spot, feet on the same line in every frame).
@@ -19,7 +19,7 @@ enum Recorder {
                     dancers: Int, moves: [PirateNode.Move] = [], scene: Bool = true, beats: Double = 16, zoom: CGFloat = 2) {
         DispatchQueue.main.asyncAfter(deadline: .now() + after) {
             let fm = FileManager.default
-            try? fm.createDirectory(at: dir.appendingPathComponent("scene"), withIntermediateDirectories: true)
+            try? fm.createDirectory(at: dir, withIntermediateDirectories: true)
             // The biggest crew members on screen (the ones in front), left to right.
             let chosen = stage.pirates
                 .filter { $0.parent != nil && !$0.isHidden && $0.alpha > 0.5 && (moves.isEmpty || ($0.item != .instrument && !$0.isBusy && $0.pose == .dance)) }
