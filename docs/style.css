@@ -1,0 +1,228 @@
+/* DJ Animator landing page. Colors come from the app: the stage curtain, the icon's gold, comic ink, sail cream. */
+@font-face {
+  font-family: "Anton";
+  src: url("fonts/anton.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --curtain: #b3122e;
+  --curtain-light: #d9304b;
+  --curtain-dark: #6e0a1d;
+  --velvet: #3a0a1e;
+  --gold: #ffc81f;
+  --gold-deep: #c0560f;
+  --ink: #121212;
+  --cream: #fff4dc;
+  --display: "Anton", Impact, "Arial Narrow Bold", sans-serif;
+  --body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--velvet); }
+body {
+  margin: 0;
+  color: var(--cream);
+  font: 17px/1.5 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+body.is-intro { overflow: hidden; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- The curtain (intro and finale) ---------- */
+.curtain-half, .finale {
+  /* Velvet folds: light ridges, dark valleys. */
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.25), transparent 18%, transparent 80%, rgba(0, 0, 0, 0.35)),
+    repeating-linear-gradient(90deg,
+      var(--curtain-dark) 0, var(--curtain) 2.2vw, var(--curtain-light) 3.6vw, var(--curtain) 5vw, var(--curtain-dark) 7.4vw);
+}
+.valance {
+  position: absolute; inset: 0 0 auto 0; height: 9vh; min-height: 56px; z-index: 3;
+  background:
+    radial-gradient(circle at 50% 0, var(--curtain) 62%, transparent 64%) 0 100% / 8vh 4vh repeat-x,
+    linear-gradient(var(--curtain-dark), var(--curtain));
+  background-size: 8vh 4vh, 100% calc(100% - 4vh);
+  background-repeat: repeat-x, no-repeat;
+  background-position: 0 100%, 0 0;
+  border-bottom: 0;
+  box-shadow: 0 0.6vh 0 -0.3vh var(--gold);
+}
+.intro {
+  position: fixed; inset: 0; z-index: 50; overflow: hidden;
+  cursor: pointer;
+}
+.curtain-half {
+  position: absolute; top: 0; bottom: 0; width: 50.5%;
+  transition: transform 1.9s cubic-bezier(0.6, 0, 0.25, 1);
+  box-shadow: inset 0 -1.2vh 0 -0.6vh var(--gold);
+}
+.curtain-left { left: 0; transform-origin: left; }
+.curtain-right { right: 0; transform-origin: right; }
+.intro.is-open .curtain-left { transform: translateX(-92%) scaleX(0.6); }
+.intro.is-open .curtain-right { transform: translateX(92%) scaleX(0.6); }
+.intro.is-open .valance { transition: transform 1.2s 0.9s ease-in; transform: translateY(-110%); }
+.intro.is-gone { display: none; }
+
+/* The title, in the app's 3D comic letters: gold, inked, with a deep orange extrusion. */
+.intro-title, .finale-title {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  color: var(--gold);
+  -webkit-text-stroke: 0.035em var(--ink);
+  paint-order: stroke fill;
+  text-shadow:
+    0.012em 0.012em 0 var(--gold-deep), 0.024em 0.024em 0 var(--gold-deep), 0.036em 0.036em 0 var(--gold-deep),
+    0.048em 0.048em 0 var(--gold-deep), 0.06em 0.06em 0 var(--ink), 0.09em 0.11em 0 rgba(0, 0, 0, 0.35);
+}
+.intro-title {
+  position: absolute; left: 0; right: 0; top: 36vh; z-index: 4; margin: 0;
+  text-align: center;
+  font-size: clamp(64px, 15vw, 230px);
+  transform-origin: 50% -40vh;
+}
+.intro-title .ch { display: inline-block; transform: translateY(-120vh); }
+.intro-title .ch.is-down { animation: drop 0.75s cubic-bezier(0.3, 1.5, 0.5, 1) forwards; }
+.intro-title.is-hanging { animation: sway 2.4s ease-in-out infinite; }
+.intro-title.is-falling { animation: fall 0.8s cubic-bezier(0.5, 0, 0.9, 0.5) forwards; }
+@keyframes drop { to { transform: translateY(0); } }
+@keyframes sway { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.4deg); } }
+@keyframes fall { to { transform: translateY(80vh) rotate(9deg); opacity: 0; } }
+
+/* ---------- Top bar ---------- */
+.bar {
+  position: fixed; inset: 0 0 auto 0; z-index: 20;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px clamp(16px, 3vw, 36px);
+  pointer-events: none;
+}
+.bar a { pointer-events: auto; text-decoration: none; }
+.wordmark {
+  font-family: var(--display); font-size: 22px; letter-spacing: 0.02em;
+  color: var(--gold); -webkit-text-stroke: 0.06em var(--ink); paint-order: stroke fill;
+  text-shadow: 0.05em 0.05em 0 var(--ink);
+}
+.bar-link {
+  font-weight: 700; font-size: 15px; color: var(--ink);
+  background: var(--cream); border: 2px solid var(--ink); border-radius: 999px;
+  padding: 6px 16px; box-shadow: 3px 3px 0 var(--ink);
+}
+.bar-link:hover { background: var(--gold); }
+
+/* ---------- Acts: sticky stages ---------- */
+.act { position: relative; height: 280vh; }
+.act + .act { margin-top: -1px; }
+.stage {
+  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+  background: #000; touch-action: pan-y;
+}
+.frame { position: absolute; left: 0; top: 0; transform-origin: 50% 70%; will-change: transform; }
+.scene { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s ease; }
+.scene.is-on { opacity: 1; }
+.scene .bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+.actor {
+  position: absolute; display: block; padding: 0; margin: 0; border: 0; background: none;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.actor img { display: block; width: 100%; height: 100%; transform-origin: 50% 100%; pointer-events: none; user-select: none; }
+
+/* Comic burst word where the stage was tapped. */
+.burst {
+  position: absolute; z-index: 6; margin: 0; pointer-events: none;
+  font-family: var(--display); font-size: clamp(34px, 6vw, 84px); line-height: 1;
+  color: var(--gold); -webkit-text-stroke: 0.07em var(--ink); paint-order: stroke fill;
+  text-shadow: 0.06em 0.06em 0 var(--ink);
+  translate: -50% -50%;
+}
+
+/* The intro line over the first scene, gone once you scroll. */
+.hero {
+  position: absolute; left: clamp(16px, 4vw, 56px); top: clamp(76px, 14vh, 140px); z-index: 5;
+  max-width: min(560px, 86vw);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.hero-kicker {
+  display: inline-block; margin: 0 0 10px; padding: 2px 10px;
+  font: 700 13px/1.6 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink); background: var(--gold); border: 2px solid var(--ink);
+}
+.hero-line {
+  margin: 0; font-family: var(--display); font-weight: 400;
+  font-size: clamp(40px, 6.4vw, 92px); line-height: 0.98; letter-spacing: 0.005em;
+  color: var(--cream); -webkit-text-stroke: 0.06em var(--ink); paint-order: stroke fill;
+  text-shadow: 0.05em 0.06em 0 var(--ink);
+}
+.hero-copy {
+  margin: 14px 0 0; max-width: 30em; padding: 10px 14px;
+  color: var(--ink); background: var(--cream); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+}
+.hint {
+  position: absolute; right: clamp(16px, 3vw, 36px); top: 72px; z-index: 5; margin: 0; max-width: 260px;
+  font-size: 14px; color: var(--ink); background: var(--gold); border: 2px solid var(--ink);
+  padding: 8px 12px; box-shadow: 3px 3px 0 var(--ink);
+  transition: opacity 0.4s ease;
+}
+.hint.is-done { opacity: 0; }
+
+/* Act card, bottom left: act, scene, the beat lights of the app's tempo panel. */
+.label {
+  position: absolute; left: clamp(16px, 3vw, 36px); bottom: clamp(16px, 4vh, 40px); z-index: 5;
+  min-width: 230px; padding: 12px 16px 14px;
+  color: var(--ink); background: var(--cream); border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink);
+}
+.label-act { margin: 0; font-family: var(--display); font-size: 34px; line-height: 1.05; letter-spacing: 0.01em; }
+.label-scene { margin: 0 0 10px; font-size: 15px; }
+.label-row { display: flex; align-items: center; gap: 14px; }
+.beats { display: inline-flex; gap: 6px; }
+.beats i { width: 12px; height: 12px; border-radius: 50%; background: rgba(18, 18, 18, 0.18); }
+.beats i.is-on { background: #f5c400; }
+.beats i:first-child.is-on { background: #e0263a; }
+.jump-all {
+  font: 600 13px var(--body); color: var(--ink); cursor: pointer;
+  background: transparent; border: 0; padding: 2px 0;
+}
+.jump-all:hover { text-decoration: underline; }
+kbd {
+  display: inline-block; min-width: 1.7em; margin-right: 4px; padding: 1px 6px;
+  font: 700 12px/1.5 var(--mono); text-align: center;
+  color: var(--cream); background: var(--ink); border-radius: 4px;
+}
+
+/* ---------- Finale ---------- */
+.finale {
+  position: relative; min-height: 100vh; display: grid; place-items: center;
+  padding: 18vh clamp(20px, 5vw, 60px) 10vh; text-align: center;
+}
+.finale-body { max-width: 640px; }
+.finale-title { margin: 0 0 18px; font-size: clamp(64px, 11vw, 150px); }
+.finale-copy { margin: 0 auto 10px; font-size: 19px; }
+.finale-note { margin: 0 auto 28px; color: rgba(255, 244, 220, 0.8); }
+.button {
+  display: inline-block; text-decoration: none; font-weight: 700;
+  color: var(--ink); background: var(--gold); border: 3px solid var(--ink); border-radius: 999px;
+  padding: 12px 26px; box-shadow: 5px 5px 0 var(--ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.button:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+.button:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+.finale-small { margin: 30px 0 0; font-size: 13px; color: rgba(255, 244, 220, 0.65); }
+
+.sparks { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 30; pointer-events: none; }
+
+@media (max-width: 640px) {
+  .hint { display: none; }
+  .label { min-width: 0; right: 16px; }
+  .label-act { font-size: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain-half, .scene { transition-duration: 0.01s; }
+  .intro-title.is-hanging { animation: none; }
+}

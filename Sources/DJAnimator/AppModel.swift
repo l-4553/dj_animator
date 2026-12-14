@@ -113,7 +113,7 @@ final class AppModel: ObservableObject {
     private var autoDropBars: Int?
     @Published var curtainMode = StageShow.CurtainMode.auto { didSet { stage.show.curtainMode = curtainMode } }
     /// The DJ's name, typed out in front of the closed curtain (edited next to the act picker; set on Return or after 2 s without typing).
-    @Published var curtainTitle: String = UserDefaults.standard.string(forKey: "curtainTitleText") ?? "DJ superkLASSE" {
+    @Published var curtainTitle: String = UserDefaults.standard.string(forKey: "curtainTitleText") ?? "DJ Animator" {
         didSet { UserDefaults.standard.set(curtainTitle, forKey: "curtainTitleText"); applyCurtainTitle() }
     }
     /// Key code of a held Ä (the strobe), so its key-up stops it.
@@ -167,7 +167,8 @@ final class AppModel: ObservableObject {
     var soundboardFolder: URL { soundboardRoot.appendingPathComponent(act.defaultManifest.name, isDirectory: true) }
 
     init() {
-        let saved = UserDefaults.standard.string(forKey: "contentRoot")
+        // DJANIMATOR_CONTENT=/dir (debug) uses another content folder for this run, e.g. an empty one for the web export.
+        let saved = ProcessInfo.processInfo.environment["DJANIMATOR_CONTENT"] ?? UserDefaults.standard.string(forKey: "contentRoot")
         contentRoot = saved.map { URL(fileURLWithPath: $0) }
             ?? FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("DJ Animator", isDirectory: true)
         let env = ProcessInfo.processInfo.environment
@@ -723,6 +724,15 @@ final class AppModel: ObservableObject {
     /// DJANIMATOR_MIN_CREW=n overrides the minimum crew size, DJANIMATOR_DROPMODE=sec tries drop mode, DJANIMATOR_SOUNDS=1 plays a random soundboard pad every 1.5 s (=mute: silently), DJANIMATOR_SOUND=name a given one.
     private func startSnapshotsIfRequested() {
         let env = ProcessInfo.processInfo.environment
+        if let dir = env["DJANIMATOR_EXPORT"] {
+            // Web landing page export (see `WebExport`): the scene pinned, the signs billing the app.
+            autoSwitch = false
+            if let scene = env["DJANIMATOR_SCENE"] { selectScene(scene) }
+            stage.djName = "DJ Animator"
+            WebExport.run(stage: stage, view: output.skView, to: URL(fileURLWithPath: dir, isDirectory: true),
+                          after: env["DJANIMATOR_EXPORT_AFTER"].flatMap(Double.init) ?? 12)
+            return
+        }
         guard let dir = env["DJANIMATOR_SNAPSHOT_DIR"] else { return }
         let url = URL(fileURLWithPath: dir, isDirectory: true)
         try? FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
