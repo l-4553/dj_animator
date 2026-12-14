@@ -1,0 +1,159 @@
+/* German UI text. Keys are the English text from the code (see Sources/DJVis/Localization.swift). */
+
+/* Menus */
+"Sounds" = "Sounds";
+"Show Settings" = "Einstellungen einblenden";
+"Hide Settings" = "Einstellungen ausblenden";
+"Show Soundboard" = "Soundboard einblenden";
+"Hide Soundboard" = "Soundboard ausblenden";
+"Bring Soundboard to Front" = "Soundboard nach vorne holen";
+"Show Faces" = "Gesichter einblenden";
+"Hide Faces" = "Gesichter ausblenden";
+"Fullscreen Output" = "Ausgabe im Vollbild";
+"Exit Fullscreen Output" = "Vollbild der Ausgabe beenden";
+"Stop All Sounds" = "Alle Sounds stoppen";
+"DJVis Output" = "DJVis-Ausgabe";
+
+/* Main window */
+"Nothing shown" = "Nichts eingeblendet";
+"⌘E shows the faces, ⌘S the soundboard, ⌘, the settings." = "⌘E zeigt die Gesichter, ⌘S das Soundboard, ⌘, die Einstellungen.";
+"Open the faces folder: drop photos in there" = "Gesichter-Ordner öffnen: Fotos einfach hineinlegen";
+"Hidden" = "Ausgeblendet";
+"No faces yet" = "Noch keine Gesichter";
+"Unhide all" = "Alle einblenden";
+"Bring every hidden face back into the visualizer" = "Alle ausgeblendeten Gesichter zurück in die Show holen";
+"Click to show this face again" = "Klicken, um dieses Gesicht wieder zu zeigen";
+"Click to hide this face from the visualizer" = "Klicken, um dieses Gesicht in der Show auszublenden";
+"Show this face again" = "Dieses Gesicht wieder zeigen";
+"Hide this face from the visualizer" = "Dieses Gesicht in der Show ausblenden";
+
+/* Settings: tempo & vibe */
+"Tempo" = "Tempo";
+"confidence %@%%  ·  bar %@" = "Sicherheit %@ %%  ·  Takt %@";
+"Tap ⇥" = "Tap ⇥";
+"Off-beat %@" = "Offbeat %@";
+"Off-beat (%@): every beat-driven light, glow and move hits halfway between the beats" = "Offbeat (%@): Jedes Licht, Leuchten und jede Bewegung im Beat kommt genau zwischen den Schlägen";
+"Vibe" = "Stimmung";
+"Energy" = "Energie";
+"Low" = "Tiefen";
+"Mid" = "Mitten";
+"High" = "Höhen";
+"Kick" = "Kick";
+
+/* Settings: output */
+"Output" = "Ausgabe";
+"Display" = "Bildschirm";
+"Fullscreen  ⌘F" = "Vollbild  ⌘F";
+"Show FPS / stats" = "FPS / Statistik zeigen";
+"Output preview (soundboard, bottom left)" = "Vorschau der Ausgabe (Soundboard, unten links)";
+"Now playing (soundboard, bottom right)" = "Aktueller Titel (Soundboard, unten rechts)";
+"Now playing reads Spotify or Apple Music. The preview needs the Screen Recording permission, now playing the Automation one; macOS asks the first time." = "Der aktuelle Titel kommt aus Spotify oder Apple Music. Die Vorschau braucht die Berechtigung „Bildschirmaufnahme“, der aktuelle Titel „Automation“; macOS fragt beim ersten Mal.";
+
+/* Settings: audio */
+"Audio" = "Audio";
+"Source" = "Quelle";
+"System Audio" = "Systemaudio";
+"Microphone" = "Mikrofon";
+"Demo Track" = "Demo-Track";
+"Allow DJVis under System Settings → Privacy & Security → %@." = "Erlaube DJVis unter Systemeinstellungen → Datenschutz & Sicherheit → %@.";
+"Screen & System Audio Recording" = "Bildschirm- & Systemaudioaufnahme";
+"Syncs to the music in the room, e.g. from another computer. Listening to %@; pick another one under System Settings → Sound → Input." = "Synchronisiert sich mit der Musik im Raum, z. B. von einem anderen Computer. Hört auf %@; einen anderen Eingang wählst du unter Systemeinstellungen → Ton → Eingang.";
+"the Mac's input" = "den Eingang des Mac";
+"Live FX on the music (hold %@)" = "Live-FX auf der Musik (%@ halten)";
+"While on, the original playback is muted and DJVis plays the music through the effects (a few ms extra latency)." = "Solange das an ist, wird die Originalwiedergabe stummgeschaltet und DJVis spielt die Musik durch die Effekte (ein paar ms mehr Latenz).";
+"DJVis isn't allowed to use the microphone." = "DJVis darf das Mikrofon nicht verwenden.";
+"No microphone or other audio input found." = "Kein Mikrofon und kein anderer Audioeingang gefunden.";
+"Live FX need System Audio as the source." = "Live-FX brauchen Systemaudio als Quelle.";
+
+/* Settings: show */
+"Show" = "Show";
+"Dim to the beat" = "Im Beat abdunkeln";
+"Fade the edges to black" = "Ränder schwarz ausblenden";
+"Motion blur on the drop" = "Bewegungsunschärfe beim Drop";
+"Curtain" = "Vorhang";
+"Auto" = "Auto";
+"Open" = "Offen";
+"Closed" = "Zu";
+"Music playing: curtain open" = "Musik läuft: Vorhang offen";
+"No music: curtain closed" = "Keine Musik: Vorhang zu";
+"Curtain held open" = "Vorhang bleibt offen";
+"Curtain held closed" = "Vorhang bleibt zu";
+
+/* Settings: scenes, crew, soundboard folder */
+"Scenes" = "Szenen";
+"Scene length" = "Szenenlänge";
+"act.json invalid, using defaults (%@)" = "act.json ist ungültig, Standardwerte werden verwendet (%@)";
+"Crew" = "Crew";
+"%@ faces · %@ pirates (generated ones fill up the crew)" = "%@ Gesichter · %@ Piraten (generierte füllen die Crew auf)";
+"Photos with a background are cut out automatically. Hidden faces live in faces/hidden." = "Fotos mit Hintergrund werden automatisch freigestellt. Ausgeblendete Gesichter liegen in faces/hidden.";
+"Open Folder" = "Ordner öffnen";
+"Change Folder…" = "Ordner ändern …";
+"Use Folder" = "Ordner verwenden";
+"%@ sounds · titles come from the file names" = "%@ Sounds · die Titel kommen aus den Dateinamen";
+
+/* Soundboard */
+"Soundboard" = "Soundboard";
+"Act" = "Akt";
+"The act on stage; each act has its own sounds (soundboard/<Act>) and faces" = "Der Akt auf der Bühne; jeder Akt hat eigene Sounds (soundboard/<Akt>) und Gesichter";
+"Title" = "Titel";
+"The title typed out in front of the closed curtain" = "Der Titel, der vor dem geschlossenen Vorhang erscheint";
+"%@ sounds" = "%@ Sounds";
+"Stop All ⎋" = "Alle stoppen ⎋";
+"No sounds yet: drop audio files (mp3, wav, m4a, …) into %@. The file name is the pad's title." = "Noch keine Sounds: Audiodateien (mp3, wav, m4a, …) in %@ legen. Der Dateiname wird zum Titel des Pads.";
+"the soundboard folder" = "den Soundboard-Ordner";
+"Show scene %@" = "Szene %@ zeigen";
+"Auto ✓" = "Auto ✓";
+"Auto off" = "Auto aus";
+"Auto-switch scenes on/off" = "Szenen automatisch wechseln an/aus";
+"Jump!" = "Springen!";
+"Fireworks" = "Feuerwerk";
+"SIREN" = "SIRENE";
+"Siren (%@): red alarm light and a spinning beacon on the beat (visual only)" = "Sirene (%@): rotes Alarmlicht und eine Rundumleuchte im Beat (nur Bild)";
+"Strobe" = "Stroboskop";
+"Strobe (%@): hold to flash on every beat" = "Stroboskop (%@): halten, um bei jedem Beat zu blitzen";
+"Lightning" = "Blitz";
+"DROP" = "DROP";
+"Drop mode (⏎)" = "Drop-Modus (⏎)";
+"on" = "an";
+"off" = "aus";
+"ON" = "AN";
+"hold" = "halten";
+"on: hold %@" = "an: %@ halten";
+"LIVE FX" = "LIVE-FX";
+"Live FX on the music. While on, the original playback is muted and DJVis plays it through the effects (adds a few ms of latency)." = "Live-FX auf der Musik. Solange das an ist, wird die Originalwiedergabe stummgeschaltet und DJVis spielt sie durch die Effekte (ein paar ms mehr Latenz).";
+"Switch Live FX on first" = "Zuerst Live-FX einschalten";
+"%@ (hold %@): %@" = "%@ (%@ halten): %@";
+"Shared by every act (lies directly in the soundboard folder)" = "Für alle Akte (liegt direkt im Soundboard-Ordner)";
+
+/* Live FX */
+"Echo" = "Echo";
+"Reverb" = "Hall";
+"Fade" = "Fade";
+"Pitch ↑" = "Pitch ↑";
+"Pitch ↓" = "Pitch ↓";
+"Filter" = "Filter";
+"Roll" = "Roll";
+"½-beat ping-pong echo; rings out after release" = "Ping-Pong-Echo im halben Beat; klingt nach dem Loslassen aus";
+"Big hall reverb; rings out after release" = "Großer Hall; klingt nach dem Loslassen aus";
+"Fades the music out over 2 beats, and back in over 2 beats on release (echo/reverb tails stay)" = "Blendet die Musik über 2 Beats aus und beim Loslassen über 2 Beats wieder ein (Echo- und Hallfahnen bleiben)";
+"Glides the pitch up an octave over 1 beat" = "Zieht die Tonhöhe über 1 Beat eine Oktave hoch";
+"Glides the pitch down an octave over 1 beat" = "Zieht die Tonhöhe über 1 Beat eine Oktave runter";
+"Low-pass sweep down over 2 beats" = "Tiefpass-Sweep nach unten über 2 Beats";
+"Repeats the last ¼ beat (stutter)" = "Wiederholt den letzten ¼ Beat (Stotter-Effekt)";
+
+/* Output preview */
+"Preview off" = "Vorschau aus";
+"Click the eye to mirror the output (macOS asks for Screen Recording the first time)." = "Auf das Auge klicken, um die Ausgabe zu spiegeln (macOS fragt beim ersten Mal nach der Bildschirmaufnahme).";
+"Output window not found" = "Ausgabefenster nicht gefunden";
+"Allow DJVis under System Settings → Privacy & Security → Screen & System Audio Recording (screen), then turn the preview off and on." = "Erlaube DJVis unter Systemeinstellungen → Datenschutz & Sicherheit → Bildschirm- & Systemaudioaufnahme (Bildschirm), dann die Vorschau aus- und wieder einschalten.";
+"Click to bring the output window to the front (opens it again if it was closed)" = "Klicken, um das Ausgabefenster nach vorne zu holen (öffnet es wieder, falls es geschlossen war)";
+"Start mirroring the output" = "Ausgabe spiegeln";
+"Stop mirroring the output" = "Spiegeln der Ausgabe stoppen";
+
+/* Now playing */
+"Next: %@" = "Als Nächstes: %@";
+"Nothing playing in Spotify or Music" = "In Spotify oder Musik läuft nichts";
+"Allow DJVis to control the music app: System Settings → Privacy & Security → Automation." = "Erlaube DJVis, die Musik-App zu steuern: Systemeinstellungen → Datenschutz & Sicherheit → Automation.";
+
+/* Act names */
+"Pirates" = "Piraten";

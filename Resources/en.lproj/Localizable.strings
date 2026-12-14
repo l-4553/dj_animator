@@ -1,0 +1,6 @@
+/* English is the source language: the keys in the code are the English text.
+   Only text whose key isn't English needs an entry here. */
+
+/* Act names */
+"Märchen" = "Fairy Tales";
+"Tiefsee" = "Deep Sea";

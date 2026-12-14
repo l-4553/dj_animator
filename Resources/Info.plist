@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key><string>en</string>
+    <key>CFBundleLocalizations</key><array><string>en</string><string>de</string></array>
+    <key>CFBundleIconFile</key><string>AppIcon</string>
+    <key>CFBundleName</key><string>DJVis</string>
+    <key>CFBundleDisplayName</key><string>DJVis</string>
+    <key>CFBundleIdentifier</key><string>de.l4553.djvis</string>
+    <key>CFBundleExecutable</key><string>DJVis</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>0.1.0</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>LSMinimumSystemVersion</key><string>15.0</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSPrincipalClass</key><string>NSApplication</string>
+    <key>NSAudioCaptureUsageDescription</key>
+    <string>DJVis listens to the audio your Mac is playing to sync the visuals to the music.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>DJVis listens to the music in the room through the microphone to sync the visuals to it, e.g. when another computer plays the music.</string>
+    <key>NSAppleEventsUsageDescription</key>
+    <string>DJVis shows what Spotify or Music is playing and lets you play, pause and skip from the control window.</string>
+</dict>
+</plist>
