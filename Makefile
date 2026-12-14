@@ -7,10 +7,10 @@ app:
 	./scripts/bundle.sh
 
 run: app
-	open build/DJVis.app
+	open "build/DJ Animator.app"
 
 debug:
-	CONFIG=debug ./scripts/bundle.sh && ./build/DJVis.app/Contents/MacOS/DJVis
+	CONFIG=debug ./scripts/bundle.sh && "./build/DJ Animator.app/Contents/MacOS/DJAnimator"
 
 # Command Line Tools ship the swift-testing macro plugin in a subdirectory SwiftPM doesn't search.
 TESTING_PLUGINS := $(shell xcode-select -p)/usr/lib/swift/host/plugins/testing

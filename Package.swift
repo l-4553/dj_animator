@@ -2,12 +2,12 @@
 import PackageDescription
 
 let package = Package(
-    name: "DJVis",
+    name: "DJAnimator",
     platforms: [.macOS(.v15)],
     targets: [
-        .target(name: "DJVisCore"),
-        .executableTarget(name: "DJVis", dependencies: ["DJVisCore"]),
-        .testTarget(name: "DJVisCoreTests", dependencies: ["DJVisCore"]),
+        .target(name: "DJAnimatorCore"),
+        .executableTarget(name: "DJAnimator", dependencies: ["DJAnimatorCore"]),
+        .testTarget(name: "DJAnimatorCoreTests", dependencies: ["DJAnimatorCore"]),
     ],
     swiftLanguageModes: [.v5]
 )

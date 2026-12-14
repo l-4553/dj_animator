@@ -1,11 +1,11 @@
 #!/bin/sh
-# Live FX check on the real audio hardware: plays a quiet 440 Hz tone, launches DJVis in self-test mode
+# Live FX check on the real audio hardware: plays a quiet 440 Hz tone, launches DJ Animator in self-test mode
 # (it switches live FX on, holds every effect and records what it really outputs), prints PASS/FAIL.
-# Needs build/DJVis.app (make app), an unlocked screen and the System Audio Recording permission.
+# Needs build/DJ Animator.app (make app), an unlocked screen and the System Audio Recording permission.
 cd "$(dirname "$0")/.."
-if pgrep -q -f "DJVis.app/Contents/MacOS/DJVis"; then
-    # A running DJVis with Live FX on mutes the test tone for every other tap.
-    echo "Quit the running DJVis first."
+if pgrep -q -f "DJ Animator.app/Contents/MacOS/DJAnimator"; then
+    # A running DJ Animator with Live FX on mutes the test tone for every other tap.
+    echo "Quit the running DJ Animator first."
     exit 1
 fi
 TMP=$(mktemp -d)
@@ -19,9 +19,9 @@ PY
 afplay -v 0.15 "$TMP/tone.wav" &
 PLAYER=$!
 sleep 1
-open -n --env DJVIS_FX_SELFTEST="$LOG" build/DJVis.app
+open -n --env DJANIMATOR_FX_SELFTEST="$LOG" "build/DJ Animator.app"
 sleep 2
-APP=$(pgrep -n -f "DJVis.app/Contents/MacOS/DJVis")
+APP=$(pgrep -n -f "DJ Animator.app/Contents/MacOS/DJAnimator")
 for _ in $(seq 1 60); do [ -f "$LOG" ] && break; sleep 1; done
 kill "$PLAYER" 2>/dev/null
 if [ ! -f "$LOG" ]; then

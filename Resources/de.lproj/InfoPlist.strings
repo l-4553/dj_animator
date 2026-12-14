@@ -1,3 +1,3 @@
-"NSAudioCaptureUsageDescription" = "DJVis hört das Audio, das dein Mac abspielt, um die Bilder mit der Musik zu synchronisieren.";
-"NSMicrophoneUsageDescription" = "DJVis hört die Musik im Raum über das Mikrofon, um die Bilder damit zu synchronisieren, z. B. wenn ein anderer Computer die Musik abspielt.";
-"NSAppleEventsUsageDescription" = "DJVis zeigt, was in Spotify oder Musik läuft, und lässt dich im Steuerfenster abspielen, pausieren und springen.";
+"NSAudioCaptureUsageDescription" = "DJ Animator hört das Audio, das dein Mac abspielt, um die Bilder mit der Musik zu synchronisieren.";
+"NSMicrophoneUsageDescription" = "DJ Animator hört die Musik im Raum über das Mikrofon, um die Bilder damit zu synchronisieren, z. B. wenn ein anderer Computer die Musik abspielt.";
+"NSAppleEventsUsageDescription" = "DJ Animator zeigt, was in Spotify oder Musik läuft, und lässt dich im Steuerfenster abspielen, pausieren und springen.";

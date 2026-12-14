@@ -1,11 +1,11 @@
-# DJVis
+# DJ Animator
 
 A native macOS visualizer for DJ sets. It listens to whatever the Mac is playing (Spotify, Rekordbox, anything), analyzes tempo, beats and vibe, and drives comic-style scenes that switch with the music.
 
 ## Run
 
 ```sh
-make run      # release build → build/DJVis.app, then open it
+make run      # release build → build/DJ Animator.app, then open it
 make debug    # debug build, runs in the terminal with logs
 make test     # analysis/director/live FX unit tests
 scripts/make-icon.sh  # redraws the app icon (Resources/AppIcon.icns)
@@ -21,17 +21,17 @@ Fire a lot of strobe or lightning hits in a row and the picture gets darker in b
 
 *Show → Dim to the beat* (off by default) makes the picture flash bright on every beat and get darker until the next one.
 
-While DJVis runs, the Mac and its displays don't go to sleep (like `caffeinate -d`); normal sleep returns when you quit it.
+While DJ Animator runs, the Mac and its displays don't go to sleep (like `caffeinate -d`); normal sleep returns when you quit it.
 
-Choose the source in the settings on the right, under *Audio* (for testing without music, start it with `DJVIS_DEMO=1` for a built-in demo track):
+Choose the source in the settings on the right, under *Audio* (for testing without music, start it with `DJANIMATOR_DEMO=1` for a built-in demo track):
 
 - **System Audio:** the music this Mac is playing.
-- **Microphone:** the music in the room, e.g. when another computer plays it. DJVis evens out the level by itself and uses the input picked under *System Settings → Sound → Input*. macOS asks for the Microphone permission the first time. Live FX don't work with it.
+- **Microphone:** the music in the room, e.g. when another computer plays it. DJ Animator evens out the level by itself and uses the input picked under *System Settings → Sound → Input*. macOS asks for the Microphone permission the first time. Live FX don't work with it.
 
 
 ## Windows & keys
 
-The keys below are named as on a German keyboard. DJVis uses the key *positions*, so they sit in the same place on any keyboard, and the soundboard labels each key with what your layout types on it (on a US keyboard, for example, `Ü Ö Ä # + <` are `[ ; ' \ ] \``, and `Y`/`Z` swap). The labels follow when you switch the input source.
+The keys below are named as on a German keyboard. DJ Animator uses the key *positions*, so they sit in the same place on any keyboard, and the soundboard labels each key with what your layout types on it (on a US keyboard, for example, `Ü Ö Ä # + <` are `[ ; ' \ ] \``, and `Y`/`Z` swap). The labels follow when you switch the input source.
 
 The menus and settings are in English or German, following the system language (or the app's language under *System Settings → General → Language & Region → Applications*).
 
@@ -43,14 +43,14 @@ The menus and settings are in English or German, following the system language (
   - `⌘,`: open the control panel (it's the settings page).
 - **Scene length** slider: sets a fixed time (5–60 s) per scene when auto-switching. At 0, scenes follow the act.json rules. Drops still switch right away. Picking a scene by hand (also the one that's already on) restarts its timer, and a detected drop doesn't jump away from it before its time is up.
 - **Soundboard** (left part of the control window, `⌘S` shows/hides it): the control window is separate from the output, so it can sit on a different screen than the fullscreen output. `⇧⌘S` brings it to the front as the active window (and shows it if hidden).
-  - The dropdown next to the *Soundboard* title switches the act (**Pirates**, **Halloween**, **Märchen**, **Tiefsee**, **Sick Nature**, **Ski** or **Goa**). The curtain closes, the new act is set up behind it and the curtain opens again. Every act uses the same faces. Sounds lying directly in `soundboard/` are shared by every act; sounds in `soundboard/<Act>/` only show while that act is on, and they come first, so they get the keys when there are more sounds than keys. Shared pads show a small stack icon. DJVis never moves or copies sounds between these folders; if an act folder has a file with the same name as a shared one, only the act's copy shows.
+  - The dropdown next to the *Soundboard* title switches the act (**Pirates**, **Halloween**, **Märchen**, **Tiefsee**, **Sick Nature**, **Ski** or **Goa**). The curtain closes, the new act is set up behind it and the curtain opens again. Every act uses the same faces. Sounds lying directly in `soundboard/` are shared by every act; sounds in `soundboard/<Act>/` only show while that act is on, and they come first, so they get the keys when there are more sounds than keys. Shared pads show a small stack icon. DJ Animator never moves or copies sounds between these folders; if an act folder has a file with the same name as a shared one, only the act's copy shows.
   - **Even loudness:** every sound is leveled to the same loudness when it's loaded (quiet ones come up, loud ones go down, peaks are limited softly). The files themselves are untouched.
   - **Pictures by name:** some sounds get their own picture instead of a speech bubble, picked by the file name: *illuminati* (Illuminati pyramid with rays), *cannon* (cannon smoke and a cannonball), *horn* (sound waves from the bottom corners), *bruh* (everything goes gray), *cash/money* (raining banknotes and coins), *crickets* (night falls, a tumbleweed rolls by), *fbi/police* (red and blue lights, door kicks), *high scream* (white flash, everyone jumps), *scream* (shaking, red pulse), *jubel/cheer* (confetti), *jump* (everyone jumps), *laugh* (HAHA bubbles), *rewind* (◀◀ and tape lines), *siren* (the Ö siren while it plays), *surprise* (red ! above everyone), *sus* (spotlight on one person), *wow* (golden fireworks), *yay/yaaay* (balloons). Any other name keeps the bubbles, bursts and banners. Stopping a long sound removes its picture too.
   - Pads are laid out like a QWERTZ keyboard on `Q`–`P` and `A`–`L` (19 pads). Sounds beyond that are listed below. The bottom row `Y`–`M` holds the live FX (see below).
   - Silence at the start and end of a sound file is skipped (the file itself stays untouched), so a pad sounds the instant you hit it.
   - Each pad has a playback bar, and every key flashes when it's hit (mouse or keyboard). Hitting a short pad again layers another copy of the sound instead of restarting it, and the pad shows ×N. A sound longer than 3 s stops instead when its pad is hit while it plays.
   - There's a master volume, and `Esc` stops everything.
-  - From any DJVis window, including the fullscreen output, use `⌥` plus the pad's key (see the *Sounds* menu). `⌘.` stops all sounds.
+  - From any DJ Animator window, including the fullscreen output, use `⌥` plus the pad's key (see the *Sounds* menu). `⌘.` stops all sounds.
 - **Bottom of the soundboard** (switch each on in Output; the faces and settings columns run the full height): on the left a small live preview of the output (it starts off on every launch: click the eye in its corner to start mirroring, and macOS asks for the Screen Recording permission the first time; click it to bring the output window to the front, also after it was closed), on the right what Spotify or Apple Music is playing (drag the divider above them to make both bigger or smaller, and the one between them to share the width): title, artist, time played and time left, the next track (Music only), and previous · play/pause · next (needs the Automation permission).
 - **Output window:** goes on the second display when one is connected. Fullscreen is macOS's own: the output gets its own desktop (Space) and the menu bar hides. `F`, `⌘F`, the settings switch, the green title-bar button and `⌃⌘F` all do it; `Esc` returns it to a window.
 
@@ -85,22 +85,22 @@ Effects on the music itself, played like a DJ mixer's beat FX: each one is on **
 - Keys combine. `C` + `Y` together is the classic echo-out: the music fades, the echo keeps going.
 - You can also hold the keys with the mouse.
 - Beat lengths follow the detected BPM (tap tempo helps).
-- **How it works:** while LIVE FX is on, a second process tap that is *muted while tapped* silences the original playback, and DJVis plays the music itself through the effects on the same output device. This adds a few ms of latency. Switching LIVE FX off, or quitting or crashing DJVis, gives the audio back to the original apps. The beat analysis always hears the untouched music.
+- **How it works:** while LIVE FX is on, a second process tap that is *muted while tapped* silences the original playback, and DJ Animator plays the music itself through the effects on the same output device. This adds a few ms of latency. Switching LIVE FX off, or quitting or crashing DJ Animator, gives the audio back to the original apps. The beat analysis always hears the untouched music.
 - **System Audio only:** it needs the System Audio source. It doesn't work with the Demo Track or while the screen is locked (macOS stops audio capture then).
-- **Self-test on real hardware:** run `scripts/fx-selftest.sh` after `make app`. It plays a quiet test tone, holds every effect, records what DJVis really outputs and prints PASS/FAIL.
+- **Self-test on real hardware:** run `scripts/fx-selftest.sh` after `make app`. It plays a quiet test tone, holds every effect, records what DJ Animator really outputs and prints PASS/FAIL.
 
 ## Content folder
 
-Default `~/DJVis` (changeable with *Change Folder…* under Crew or Soundboard in the control panel):
+Default `~/DJ Animator` (changeable with *Change Folder…* under Crew or Soundboard in the control panel):
 
 ```
-~/DJVis/faces/   # drop PNG/JPG/HEIC faces here, even while a set is running (used by every act)
+~/DJ Animator/faces/   # drop PNG/JPG/HEIC faces here, even while a set is running (used by every act)
   hidden/        # faces clicked away in the face column
-~/DJVis/acts/pirates/
+~/DJ Animator/acts/pirates/
   act.json      # scene rules (created on first run)
-~/DJVis/acts/halloween/
+~/DJ Animator/acts/halloween/
   act.json
-~/DJVis/soundboard/
+~/DJ Animator/soundboard/
   *.mp3 …       # shared by every act
   Pirates/      # mp3/wav/m4a/aif… one pad per file, picked up live (only in the Pirates act)
   Halloween/    # only in the Halloween act
@@ -145,7 +145,7 @@ The act folders are named after the act.
   - The title appears, picked at random each time, as a pirate's speech bubble, a comic burst ("POW!" style), or a banner towed across the sky by a parrot.
   - Comic bursts otherwise only appear on drops.
   - Some keywords in the title add effects: `dragon` makes a fire-breathing dragon fly past, and `cannon`, `boom`, `horn`, `bomb` or `explo` cause a flash and smoke puffs.
-  - Soundboard audio doesn't feed the beat tracker, because DJVis's own output is excluded from the system tap.
+  - Soundboard audio doesn't feed the beat tracker, because DJ Animator's own output is excluded from the system tap.
 
 - **Faces:** every image becomes one pirate within about a second; removing the file makes that pirate vanish.
   - Faces are expected to be cut out already (transparent background). They're used as-is, scaled to fit, with a thin ink outline around their shape.
@@ -160,13 +160,13 @@ The act folders are named after the act.
 
 | Layer | Where | What |
 |---|---|---|
-| Capture | `DJVisCore/Audio/SystemAudioTap.swift` | Core Audio process tap on all system output (no BlackHole needed) |
-| Live FX | `DJVisCore/Audio/LiveFX.swift` | hold-to-play DSP (echo, Freeverb, fades, delay-line pitch shifter, SVF filter, roll) + output limiter |
-| Analysis | `DJVisCore/Analysis/` | vDSP FFT → bands, centroid, spectral flux → `BeatTracker` (autocorrelation comb + PLL beat clock) → `VibeClassifier` (bar-level state machine) |
-| Events | `DJVisCore/Engine/EventBus.swift` | `.beat`, `.bar`, `.kick`, `.drop`, `.vibeChanged`, `.soundboard(title)`, and `.lyricLine` for later |
-| Director | `DJVisCore/Engine/Director.swift` | picks the scene per act from `act.json` |
-| Rendering | `DJVis/Engine/Stage.swift` | one persistent SpriteKit scene; act scenes are *sets* built from named elements |
-| Pirates act | `DJVis/Acts/Pirates/` | island overview, beach close-up, ship party, castle |
+| Capture | `DJAnimatorCore/Audio/SystemAudioTap.swift` | Core Audio process tap on all system output (no BlackHole needed) |
+| Live FX | `DJAnimatorCore/Audio/LiveFX.swift` | hold-to-play DSP (echo, Freeverb, fades, delay-line pitch shifter, SVF filter, roll) + output limiter |
+| Analysis | `DJAnimatorCore/Analysis/` | vDSP FFT → bands, centroid, spectral flux → `BeatTracker` (autocorrelation comb + PLL beat clock) → `VibeClassifier` (bar-level state machine) |
+| Events | `DJAnimatorCore/Engine/EventBus.swift` | `.beat`, `.bar`, `.kick`, `.drop`, `.vibeChanged`, `.soundboard(title)`, and `.lyricLine` for later |
+| Director | `DJAnimatorCore/Engine/Director.swift` | picks the scene per act from `act.json` |
+| Rendering | `DJ Animator/Engine/Stage.swift` | one persistent SpriteKit scene; act scenes are *sets* built from named elements |
+| Pirates act | `DJ Animator/Acts/Pirates/` | island overview, beach close-up, ship party, castle |
 
 **Seamless switching:** a scene claims elements by key (`"sun"`, `"sea"`, `"palm-0"`, `"ship-main"`, …).
 - Elements the next scene also claims stay on screen and glide to their new spot.
@@ -175,7 +175,7 @@ The act folders are named after the act.
 - Pirates always stay and jump to their new spots.
 - The camera never moves; motion comes from waves, palms, ships and pirates.
 
-All art is procedural: CoreGraphics drawings with thick ink outlines, rasterized once into textures (`DJVis/Art/ComicArt.swift`), plus SpriteKit shaders for water, the halftone sky and the drop burst.
+All art is procedural: CoreGraphics drawings with thick ink outlines, rasterized once into textures (`DJ Animator/Art/ComicArt.swift`), plus SpriteKit shaders for water, the halftone sky and the drop burst.
 
 ### Adding a scene
 
@@ -184,7 +184,7 @@ Subclass `ActScene`. In `build()`, claim elements and set their target layout. I
 ## Debug
 
 ```sh
-DJVIS_DEMO=1 DJVIS_SNAPSHOT_DIR=/tmp/snaps DJVIS_CYCLE=1 DJVIS_MIN_CREW=14 ./build/DJVis.app/Contents/MacOS/DJVis
+DJANIMATOR_DEMO=1 DJANIMATOR_SNAPSHOT_DIR=/tmp/snaps DJANIMATOR_CYCLE=1 DJANIMATOR_MIN_CREW=14 "./build/DJ Animator.app/Contents/MacOS/DJAnimator"
 ```
 
 This saves a frame every 4 s, steps through all scenes (with a mid-transition frame) and raises the minimum crew size.
@@ -193,12 +193,12 @@ Other variables:
 
 | Variable | Effect |
 |---|---|
-| `DJVIS_SNAPSHOT_EVERY=sec` | sets the snapshot interval |
-| `DJVIS_SCENE=id` | pins a scene |
-| `DJVIS_ACT=id` | starts with an act (`pirates`, `halloween`, `maerchen`, `tiefsee`) |
-| `DJVIS_DEVIL=1` | sends the devil out every four bars in Hell |
-| `DJVIS_SOUNDS=1` | plays a random pad every 1.5 s (`=mute` does the same silently) |
-| `DJVIS_FPSLOG=1` | logs the frame rate every 2 s (average, worst frame, frames with the drop blur) |
+| `DJANIMATOR_SNAPSHOT_EVERY=sec` | sets the snapshot interval |
+| `DJANIMATOR_SCENE=id` | pins a scene |
+| `DJANIMATOR_ACT=id` | starts with an act (`pirates`, `halloween`, `maerchen`, `tiefsee`) |
+| `DJANIMATOR_DEVIL=1` | sends the devil out every four bars in Hell |
+| `DJANIMATOR_SOUNDS=1` | plays a random pad every 1.5 s (`=mute` does the same silently) |
+| `DJANIMATOR_FPSLOG=1` | logs the frame rate every 2 s (average, worst frame, frames with the drop blur) |
 
 ## Roadmap
 

@@ -1,4 +1,4 @@
-/* German UI text. Keys are the English text from the code (see Sources/DJVis/Localization.swift). */
+/* German UI text. Keys are the English text from the code (see Sources/DJAnimator/Localization.swift). */
 
 /* Menus */
 "Sounds" = "Sounds";
@@ -12,7 +12,7 @@
 "Fullscreen Output" = "Ausgabe im Vollbild";
 "Exit Fullscreen Output" = "Vollbild der Ausgabe beenden";
 "Stop All Sounds" = "Alle Sounds stoppen";
-"DJVis Output" = "DJVis-Ausgabe";
+"DJ Animator Output" = "DJ-Animator-Ausgabe";
 
 /* Main window */
 "Nothing shown" = "Nichts eingeblendet";
@@ -55,13 +55,13 @@
 "System Audio" = "Systemaudio";
 "Microphone" = "Mikrofon";
 "Demo Track" = "Demo-Track";
-"Allow DJVis under System Settings → Privacy & Security → %@." = "Erlaube DJVis unter Systemeinstellungen → Datenschutz & Sicherheit → %@.";
+"Allow DJ Animator under System Settings → Privacy & Security → %@." = "Erlaube DJ Animator unter Systemeinstellungen → Datenschutz & Sicherheit → %@.";
 "Screen & System Audio Recording" = "Bildschirm- & Systemaudioaufnahme";
 "Syncs to the music in the room, e.g. from another computer. Listening to %@; pick another one under System Settings → Sound → Input." = "Synchronisiert sich mit der Musik im Raum, z. B. von einem anderen Computer. Hört auf %@; einen anderen Eingang wählst du unter Systemeinstellungen → Ton → Eingang.";
 "the Mac's input" = "den Eingang des Mac";
 "Live FX on the music (hold %@)" = "Live-FX auf der Musik (%@ halten)";
-"While on, the original playback is muted and DJVis plays the music through the effects (a few ms extra latency)." = "Solange das an ist, wird die Originalwiedergabe stummgeschaltet und DJVis spielt die Musik durch die Effekte (ein paar ms mehr Latenz).";
-"DJVis isn't allowed to use the microphone." = "DJVis darf das Mikrofon nicht verwenden.";
+"While on, the original playback is muted and DJ Animator plays the music through the effects (a few ms extra latency)." = "Solange das an ist, wird die Originalwiedergabe stummgeschaltet und DJ Animator spielt die Musik durch die Effekte (ein paar ms mehr Latenz).";
+"DJ Animator isn't allowed to use the microphone." = "DJ Animator darf das Mikrofon nicht verwenden.";
 "No microphone or other audio input found." = "Kein Mikrofon und kein anderer Audioeingang gefunden.";
 "Live FX need System Audio as the source." = "Live-FX brauchen Systemaudio als Quelle.";
 
@@ -120,7 +120,7 @@
 "hold" = "halten";
 "on: hold %@" = "an: %@ halten";
 "LIVE FX" = "LIVE-FX";
-"Live FX on the music. While on, the original playback is muted and DJVis plays it through the effects (adds a few ms of latency)." = "Live-FX auf der Musik. Solange das an ist, wird die Originalwiedergabe stummgeschaltet und DJVis spielt sie durch die Effekte (ein paar ms mehr Latenz).";
+"Live FX on the music. While on, the original playback is muted and DJ Animator plays it through the effects (adds a few ms of latency)." = "Live-FX auf der Musik. Solange das an ist, wird die Originalwiedergabe stummgeschaltet und DJ Animator spielt sie durch die Effekte (ein paar ms mehr Latenz).";
 "Switch Live FX on first" = "Zuerst Live-FX einschalten";
 "%@ (hold %@): %@" = "%@ (%@ halten): %@";
 "Shared by every act (lies directly in the soundboard folder)" = "Für alle Akte (liegt direkt im Soundboard-Ordner)";
@@ -145,7 +145,7 @@
 "Preview off" = "Vorschau aus";
 "Click the eye to mirror the output (macOS asks for Screen Recording the first time)." = "Auf das Auge klicken, um die Ausgabe zu spiegeln (macOS fragt beim ersten Mal nach der Bildschirmaufnahme).";
 "Output window not found" = "Ausgabefenster nicht gefunden";
-"Allow DJVis under System Settings → Privacy & Security → Screen & System Audio Recording (screen), then turn the preview off and on." = "Erlaube DJVis unter Systemeinstellungen → Datenschutz & Sicherheit → Bildschirm- & Systemaudioaufnahme (Bildschirm), dann die Vorschau aus- und wieder einschalten.";
+"Allow DJ Animator under System Settings → Privacy & Security → Screen & System Audio Recording (screen), then turn the preview off and on." = "Erlaube DJ Animator unter Systemeinstellungen → Datenschutz & Sicherheit → Bildschirm- & Systemaudioaufnahme (Bildschirm), dann die Vorschau aus- und wieder einschalten.";
 "Click to bring the output window to the front (opens it again if it was closed)" = "Klicken, um das Ausgabefenster nach vorne zu holen (öffnet es wieder, falls es geschlossen war)";
 "Start mirroring the output" = "Ausgabe spiegeln";
 "Stop mirroring the output" = "Spiegeln der Ausgabe stoppen";
@@ -153,7 +153,7 @@
 /* Now playing */
 "Next: %@" = "Als Nächstes: %@";
 "Nothing playing in Spotify or Music" = "In Spotify oder Musik läuft nichts";
-"Allow DJVis to control the music app: System Settings → Privacy & Security → Automation." = "Erlaube DJVis, die Musik-App zu steuern: Systemeinstellungen → Datenschutz & Sicherheit → Automation.";
+"Allow DJ Animator to control the music app: System Settings → Privacy & Security → Automation." = "Erlaube DJ Animator, die Musik-App zu steuern: Systemeinstellungen → Datenschutz & Sicherheit → Automation.";
 
 /* Act names */
 "Pirates" = "Piraten";
